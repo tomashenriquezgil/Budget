@@ -82,7 +82,7 @@ section{margin:23px 0}.section-head{margin-bottom:9px}.section-sub{font-size:11p
     <section><div class="section-head"><div class="section-title">Next rows from PAYDAY PLAN</div><div class="section-sub">No recreated dates. These are the plan rows themselves.</div></div><div id="dashboardMoves"></div></section>
   </main>
   <main id="paydayTab" class="tab"><section style="margin-top:8px"><div class="section-head"><div class="section-title">PAYDAY PLAN</div><div class="section-sub">Exact main columns through December 2029, including after-move balances and "What To Send."</div></div><div class="toolbar"><button class="filter-btn active" data-filter="upcoming">Upcoming</button><button class="filter-btn" data-filter="all">All rows</button><button class="filter-btn" data-filter="2027">2027</button><button class="filter-btn" data-filter="2028">2028</button><button class="filter-btn" data-filter="2029">2029</button></div><div id="paydayList"></div></section></main>
-  <main id="billsTab" class="tab"><section style="margin-top:8px"><div class="section-head"><div class="section-title">BILL SCHEDULE</div><div class="section-sub">Known car insurance installments are shown with their exact dates, including the October payment already paid. Post-renewal amounts are planning estimates, not confirmed premiums.</div></div><div id="billList"></div></section></main>
+  <main id="billsTab" class="tab"><section style="margin-top:8px"><div class="section-head"><div class="section-title">BILL SCHEDULE</div><div class="section-sub">Car insurance installments reflect the updated insurer payment plan, including October already paid. From April 2027 onward, $364.13 continues monthly as a planning estimate until you update it.</div></div><div id="billList"></div></section></main>
   <main id="inputsTab" class="tab"><section style="margin-top:8px"><div class="section-head"><div class="section-title">Debts & Property  -  Plan Inputs</div><div class="section-sub">Current values and notes.</div></div><div id="inputList"></div></section><section><div class="section-head"><div class="section-title">Credit card balances</div><div class="section-sub">Edit individual credit card balances. Card totals update the planned balance and payoff estimate.</div></div><div id="accountEditor"></div></section><section><div class="section-head"><div class="section-title">Balance backup</div><div class="section-sub">Export saves your device's balances, current loan snapshot, and paycheck overrides as a JSON file. Restore imports that file on this device. Do not publish the backup in a public GitHub repository.</div></div><button id="exportBackup" class="filter-btn" type="button">Download backup</button> <button id="importBackup" class="filter-btn" type="button">Restore backup</button><input type="file" id="backupFile" accept="application/json,.json" hidden><div id="backupStatus" class="section-sub"></div></section><section><div class="section-head"><div class="section-title">Plan summary</div></div><div id="summaryList"></div></section><section><div class="section-head"><div class="section-title">Property / utility summary</div></div><div id="propertyList"></div></section></main>
   <div class="footer">Detailed rows stop after December 2029. Editable current balances still save on this device and recalculate the plan through that checkpoint.</div>
 </div>
@@ -111,7 +111,7 @@ function paycheckEditorDate(key){
   const dates=workPaycheckDates(),index=dates.indexOf(activePaycheckInputDate);
   return index<0?null:dates[index+paycheckEditorOffsets[key]]||null;
 }
-upsertInput("Car insurance",704.13,"Editable insurance planning reserve AFTER the March 2027 renewal only. Actual Nov-Mar amounts below override this. No extra October payment is owed: Oct 17 installment was paid.");
+upsertInput("Car insurance",364.13,"Monthly insurance planning amount from April 2027 onward. Actual Nov 2026–Mar 2027 amounts below override it. October 17 was paid.");
 upsertInput("Food",600,"Realistic monthly budget");
 upsertInput("Fuel",250,"Realistic monthly budget");
 upsertInput("Student loan",142,"$142 monthly; first payment in this plan is due in November 2026");
@@ -159,11 +159,11 @@ upsertBill("Credit Cards","10th","Pay off as fast as possible","After the $1,500
 // Record Oct 17 as already paid; never fund that amount again from future paychecks.
 const insuranceSchedule=[
  {date:"2026-10-17",amount:322.37,status:"Paid"},
- {date:"2026-11-17",amount:966.84,status:"Scheduled"},
- {date:"2026-12-17",amount:704.13,status:"Scheduled"},
- {date:"2027-01-17",amount:704.13,status:"Scheduled"},
- {date:"2027-02-17",amount:704.13,status:"Scheduled"},
- {date:"2027-03-17",amount:704.11,status:"Policy renewal"}
+ {date:"2026-11-17",amount:194.39,status:"Scheduled"},
+ {date:"2026-12-17",amount:345.50,status:"Scheduled"},
+ {date:"2027-01-17",amount:364.13,status:"Scheduled"},
+ {date:"2027-02-17",amount:364.13,status:"Scheduled"},
+ {date:"2027-03-17",amount:364.11,status:"Policy renewal"}
 ];
 const oldInsuranceBill=BILLS.findIndex(b=>b["Bill / Budget"]==="Car insurance");
 if(oldInsuranceBill>=0)BILLS.splice(oldInsuranceBill,1);
@@ -173,10 +173,10 @@ for(const item of insuranceSchedule) BILLS.push({
  Amount:item.amount,
  "Funded From":item.status==="Paid"?"Already paid; no future allocation":item.date==="2026-11-17"?"November 10 paycheck (full installment)":"Two paychecks before the 17th",
  Rule:item.status==="Paid"?"Paid October 17, 2026; DO NOT budget again":
- item.date==="2026-11-17"?"Reserve the full $966.84 on November 10 for the November 17 debit; do not split this installment.":
+ item.date==="2026-11-17"?"Reserve the full $194.39 on November 10 for the November 17 debit; do not split this installment.":
  item.status==="Policy renewal"?"Last amount on this payment plan; obtain renewal pricing for April onward":"Set aside half on each of the two preceding paydays; the insurer still receives one full installment on the due date."
 });
-BILLS.push({"Date / Timing":"17th  |  Apr 2027 onward","Bill / Budget":"Car insurance  |  renewal estimate",Amount:704.13,
+BILLS.push({"Date / Timing":"17th  |  Apr 2027 onward","Bill / Budget":"Car insurance  |  renewal estimate",Amount:364.13,
  "Funded From":"Two paychecks before each installment is due","Rule":"Budget estimate only, NOT a confirmed future insurer payment. Edit the insurance estimate in Inputs after renewal."});
 function insuranceAmountForMonth(month){
  if(month<"2026-10")return 301; // Historical budget remains unchanged.
@@ -200,7 +200,7 @@ for(const label of ["Sep 15 mortgage catch-up","Extra-principal target"]){
 }
 DATA.derived.commercialTarget=170000;
 const allocationKeys=["Personal Buffer","Credit Cards","Pearl Reserve","Commercial Fund","Next Mortgage","Girlfriend Rent","Car","EV","Pearl Principal","Insurance","Student Loan","Utilities","Food","Fuel","Spending Money"];
-const editableStorageKeys={insuranceRenewal:"wealth-plan-insurance-renewal-estimate-v1",pearlReserveTarget:"wealth-plan-pearl-reserve-target-v1",commercialTarget:"wealth-plan-commercial-target-v1",nextPaycheck:"wealth-plan-next-paycheck-realistic-v3",usaaBalance:"wealth-plan-credit-cards-balance-v2",refinanceTarget:"wealth-plan-refinance-target",personalBuffer:"wealth-plan-personal-buffer-v3",cashSpent:"wealth-plan-cash-spent-pay-period-v1",spendableCash:"wealth-plan-spendable-cash-manual-v2"};
+const editableStorageKeys={insuranceRenewal:"wealth-plan-insurance-renewal-estimate-v2",pearlReserveTarget:"wealth-plan-pearl-reserve-target-v1",commercialTarget:"wealth-plan-commercial-target-v1",nextPaycheck:"wealth-plan-next-paycheck-realistic-v3",usaaBalance:"wealth-plan-credit-cards-balance-v2",refinanceTarget:"wealth-plan-refinance-target",personalBuffer:"wealth-plan-personal-buffer-v3",cashSpent:"wealth-plan-cash-spent-pay-period-v1",spendableCash:"wealth-plan-spendable-cash-manual-v2"};
 const paycheckIncomeStorageKey="wealth-plan-paycheck-income-by-date-v1";
 const creditCardSnapshotStorageKey="wealth-plan-credit-card-snapshot-v1";
 const personalBufferSnapshotStorageKey="wealth-plan-personal-buffer-snapshot-v1";
@@ -272,7 +272,7 @@ for(const key of Object.keys(fundDefinitions)){
   try{localStorage.setItem("wealth-plan-"+key+"-snapshot-v1",JSON.stringify(fundSnapshots[key]))}catch(e){}
 }
 const liveInputs={
-  insuranceRenewal:storedNumber("insuranceRenewal",704.13),
+  insuranceRenewal:storedNumber("insuranceRenewal",364.13),
   pearlReserve:fundSnapshots.pearlReserve.balance,
   commercialFund:fundSnapshots.commercialFund.balance,
   pearlReserveTarget:storedNumber("pearlReserveTarget",6000),
@@ -580,7 +580,7 @@ function recalculatePlan(){
   for(const [key,definition] of Object.entries(fundDefinitions))setInputValue(definition.input,liveInputs[key],`Actual balance as of ${friendly(fundSnapshots[key].date)} (${fundSnapshots[key].phase} 4 PM). Update after spending or depositing; no automatic transfers.`);
   const nextRow=PLAN.find(r=>r.Date===activePaycheckInputDate&&r.Source.startsWith("Paycheck"));
   for(const [label,key] of [["Next paycheck  to  Credit Cards","Credit Cards"],["Next paycheck  to  Car","Car"],["Next paycheck  to  Mortgage","Next Mortgage"]])setSummaryValue(label,nextRow?.[key]||0);
-  setSummaryValue("Planning note","Confirmed car insurance through March 17, 2027; $704.13/month after renewal is an editable budget estimate, not a quote. Conditional plan: required bills  to  $1,500 buffer  to  Credit Cards  to  $6,000 Pearl reserve  to  car  to  commercial savings through December 2029. Reassess the refinance, second VA and commercial plan in July 2027.");
+  setSummaryValue("Planning note","Car insurance scheduled through March 17, 2027; $364.13/month from April 2027 onward is an editable planning estimate, not a renewal quote. Conditional plan: required bills  to  $1,500 buffer  to  Credit Cards  to  $6,000 Pearl reserve  to  car  to  commercial savings through December 2029. Reassess the refinance, second VA and commercial plan in July 2027.");
 }
 function money(v){if(typeof v!=="number")return String(v??"");const d=Math.abs(v-Math.round(v))<.000001?0:2;return "$"+v.toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:2})}
 function pct(v){return(Number(v)*100).toFixed(2).replace(/\.00$/,"")+"%"}
