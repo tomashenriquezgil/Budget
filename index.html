@@ -46,6 +46,10 @@ section{margin:23px 0}.section-head{margin-bottom:9px}.section-sub{font-size:11p
 
 
 
+
+
+
+
 .progress-card{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid rgba(201,161,95,.32);border-radius:16px;padding:14px}
 .progress-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-end}.progress-big{font-family:'IBM Plex Mono',monospace;font-size:22px;color:var(--gold);font-weight:600}.progress-pct{font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--green)}
 .progress-track{height:9px;background:var(--panel3);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:12px 0 9px}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--green));border-radius:999px;transition:width .35s ease}
@@ -114,7 +118,7 @@ function paycheckEditorDate(key){
 upsertInput("Car insurance",364.13,"Monthly insurance planning amount from April 2027 onward. Actual Nov 2026–Mar 2027 amounts below override it. October 17 was paid.");
 upsertInput("Food",600,"Realistic monthly budget");
 upsertInput("Fuel",250,"Realistic monthly budget");
-upsertInput("Student loan",142,"$142 monthly; first payment in this plan is due in November 2026");
+upsertInput("Student loan",121,"$121 monthly; December 2026 is already paid.");
 upsertInput("Personal / miscellaneous",200,"Monthly protected spending");
 upsertInput("Personal buffer current",0,"Editable current balance; build this to $1,500 first");
 upsertInput("Personal buffer target",1500,"Prevents returning to credit cards");
@@ -151,8 +155,9 @@ PROPERTY.push(
   {label:"Second VA assumed down payment",value:0}
 );
 function upsertBill(name,timing,amount,funded,rule){const row=BILLS.find(x=>x["Bill / Budget"]===name);if(row){row["Date / Timing"]=timing;row.Amount=amount;row["Funded From"]=funded;row.Rule=rule}else BILLS.push({"Date / Timing":timing,"Bill / Budget":name,Amount:amount,"Funded From":funded,Rule:rule})}
-upsertBill("Mortgage PITI","1st of month",3700,"Rent first; first normal paycheck covers any gap","Use the current $2,850 rent through June; confirm the real July rent before extending the plan");
-upsertBill("Car payment","1st of month",644,"Two normal paychecks","Minimum is funded before extra car-payoff money");
+upsertBill("Mortgage PITI","1st of month",3700,"December 8 and 22 checks for January; then normal rent + paycheck funding","December paid; December rent already spent. January must be funded from zero. Existing $3,700 planning budget includes a cushion above actual PITI.");
+upsertInput("Car payment",644.32,"BMW monthly payment; next due January 1, 2027.");
+upsertBill("Car payment","1st of month",644.32,"Two normal paychecks","December paid; next due January 1, 2027. Minimum before extra payments.");
 upsertBill("Utilities","Early month",400,"Two normal paychecks","$200 per normal paycheck");
 upsertBill("Credit Cards","10th","Pay off as fast as possible","After the $1,500 buffer and required bills","After payoff, surplus builds the Pearl reserve, then pays off the car");
 // Replace the old $301-on-the-18th assumption with the insurer's installment schedule.
@@ -171,8 +176,8 @@ for(const item of insuranceSchedule) BILLS.push({
  "Date / Timing":item.date,
  "Bill / Budget":`Car insurance  |  ${item.status}`,
  Amount:item.amount,
- "Funded From":item.status==="Paid"?"Already paid; no future allocation":item.date==="2026-11-17"?"November 10 paycheck (full installment)":"Two paychecks before the 17th",
- Rule:item.status==="Paid"?"Paid October 17, 2026; DO NOT budget again":
+ "Funded From":item.date==="2026-12-17"?"December 8 paycheck (full installment)":item.status==="Paid"?"Already paid; no future allocation":item.date==="2026-11-17"?"November 10 paycheck (full installment)":"Two paychecks before the 17th",
+ Rule:item.date==="2026-12-17"?"Unpaid December installment: fund the entire $345.50 on December 8.":item.status==="Paid"?"Paid October 17, 2026; DO NOT budget again":
  item.date==="2026-11-17"?"Reserve the full $194.39 on November 10 for the November 17 debit; do not split this installment.":
  item.status==="Policy renewal"?"Last amount on this payment plan; obtain renewal pricing for April onward":"Set aside half on each of the two preceding paydays; the insurer still receives one full installment on the due date."
 });
@@ -186,12 +191,12 @@ function insuranceAmountForMonth(month){
 }
 upsertBill("Food","Flexible",600,"Two normal paychecks","$300 per normal paycheck");
 upsertBill("Fuel","Flexible",250,"Two normal paychecks","$125 per normal paycheck");
-upsertBill("Student loan","Monthly",142,"First normal paycheck","$142; no October 2026 payment, first payment in this plan is November 2026");
+upsertBill("Student loan","Monthly",121,"First normal paycheck","$121 monthly; December 2026 is paid.");
 upsertBill("Personal / miscellaneous","Flexible",200,"Two normal paychecks","$100 per normal paycheck");
 upsertBill("Rent income","5th",2850,"Tenant rent","Use the current $2,850 through June 2027 and the $4,000 assumption beginning July 2027");
 upsertInput("Girlfriend rent",700,"Monthly housing expense, due on the 1st; fund from the previous payday(s).");
 upsertBill("Girlfriend rent","1st",700,"Prior paychecks in the preceding month","November 2026: set aside $700 on October 27; afterward, reserve $350 from each of the first two regular paychecks in the prior month.");
-upsertBill("EV payment","4th",324.56,"Two preceding normal paychecks","New electric-vehicle loan; first due December 4, 2026. Budget $162.28 from each of two normal paychecks starting November 2026.");
+upsertBill("EV payment","4th",324.56,"Two preceding normal paychecks","December paid; next due January 4, 2027. Budget $162.28 per paycheck.");
 upsertInput("Current Pearl mortgage balance",383716.50,"Actual principal as of October 23, 2026; editable; historical starting balance remains unchanged");
 upsertInput("Current BMW loan balance",28025.78,"Actual as of October 23, 2026; separate from the original historical plan start");
 upsertInput("Current EV loan balance",17844.00,"EDITABLE  |  actual EV loan principal (original loan amount $17,844). Payment is $324.56 due on the 4th beginning December 2026; the payment schedule remains in Bills.");
@@ -225,10 +230,40 @@ try{if(localStorage.getItem(resetKey)!=="done"){
   localStorage.setItem(resetKey,"done");
 }}catch(e){console.warn("Local balance storage unavailable",e)}
 function readMoneyMap(key,defaults){try{const obj=JSON.parse(localStorage.getItem(key)||"null");if(obj&&typeof obj==="object")return Object.fromEntries(Object.entries(defaults).map(([k,d])=>[k,Number.isFinite(Number(obj[k]))?Math.round(Number(obj[k])*100)/100:d]))}catch(e){}return {...defaults}}
+// One-time confirmed December reset. Preserve unrelated settings, paycheck overrides and completion marks.
+const decemberRecoveryDate="2026-12-08";
+const decemberRecoveryKey="wealth-plan-dec-08-2026-recovery-v1";
+try {
+ if(localStorage.getItem(decemberRecoveryKey)!=="done"){
+  const readSaved=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key)||"null")||fallback}catch(e){return fallback}};
+  const oldLoan=readSaved(loanStorageKey,initialLoanSnapshot);
+  const oldMortgage=Number(oldLoan.mortgage);
+  const mortgage=Number.isFinite(oldMortgage)&&oldMortgage>=0?oldMortgage:initialLoanSnapshot.mortgage;
+  const updatedCards={usaa:4657,creditOne:0,discover:0,savor:0,homeDepot:0};
+  localStorage.setItem(cashStorageKey,JSON.stringify({chase:0,huntingtonPearl:0,huntingtonPersonal:0,capitalOneSavings:0}));
+  localStorage.setItem(cardStorageKey,JSON.stringify(updatedCards));
+  localStorage.setItem(loanStorageKey,JSON.stringify({date:decemberRecoveryDate,mortgage,bmw:27337.06,ev:17739.55}));
+  localStorage.setItem(creditCardSnapshotStorageKey,JSON.stringify({balance:4657,date:decemberRecoveryDate,phase:"before"}));
+  localStorage.setItem(personalBufferSnapshotStorageKey,JSON.stringify({balance:0,date:decemberRecoveryDate,phase:"before"}));
+  localStorage.setItem(editableStorageKeys.usaaBalance,"4657");
+  localStorage.setItem(editableStorageKeys.personalBuffer,"0");
+  localStorage.setItem(editableStorageKeys.spendableCash,"0");
+  localStorage.setItem(editableStorageKeys.cashSpent,"0");
+  for(const key of ["pearlReserve","commercialFund"]){
+   localStorage.setItem("wealth-plan-"+key+"-snapshot-v1",JSON.stringify({balance:0,date:decemberRecoveryDate,phase:"before"}));
+  }
+  const previous=readSaved(paycheckIncomeStorageKey,{});
+  previous[decemberRecoveryDate]=2200;
+  localStorage.setItem(paycheckIncomeStorageKey,JSON.stringify(previous));
+  localStorage.setItem(decemberRecoveryKey,"done");
+ }
+}catch(e){console.warn("December recovery migration could not be saved",e)}
 const cashAccounts=readMoneyMap(cashStorageKey,initialCashAccounts),creditCards=readMoneyMap(cardStorageKey,initialCreditCards);
 let loanSnapshot={...initialLoanSnapshot};try{const x=JSON.parse(localStorage.getItem(loanStorageKey)||"null");if(x&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&["mortgage","bmw","ev"].every(k=>Number.isFinite(Number(x[k]))&&Number(x[k])>=0))loanSnapshot={date:x.date,mortgage:Number(x.mortgage),bmw:Number(x.bmw),ev:Number(x.ev)}}catch(e){}
 const cardBalanceTotal=()=>Math.round(Object.values(creditCards).reduce((a,b)=>a+Number(b||0),0)*100)/100;
 const cashBalanceTotal=()=>Math.round(Object.values(cashAccounts).reduce((a,b)=>a+Number(b||0),0)*100)/100;
+
+
 
 
 function storedNumber(key,fallback){try{const v=localStorage.getItem(editableStorageKeys[key]);if(v!==null&&v!==""&&Number.isFinite(Number(v)))return Math.max(0,Number(v))}catch(e){}return fallback}
@@ -301,7 +336,7 @@ function buildInsuranceFunding(){
   const dates=workPaycheckDates(),items=[];
   for(let month="2026-11";month<="2029-12";month=addMonthsISO(month+"-01",1).slice(0,7)){
     const due=month+"-17",amount=roundMoney(insuranceAmountForMonth(month));
-    const count=month==="2026-11"?1:2;
+    const count=(month==="2026-11"||month==="2026-12")?1:2;
     const checks=dates.filter(d=>d<due).slice(-count);
     // Do not invent a second deposit beyond the projection boundary.
     if(checks.length!==count||due>"2029-12-31")continue;
@@ -326,6 +361,7 @@ function recalculatePlan(){
   let mortgage=inputNumber("Starting mortgage balance",384684),usaa=startingUsaa,car=inputNumber("Car balance",29200),ev=0,evReserved=0,buffer=0;
   let rowNumber=1,refinanceDate=null,secondVaPurchaseDate=null,secondVaOwned=false,lastMortgageMonth="",lastCarInterestMonth="",lastEvInterestMonth="",loanSnapshotApplied=false,cardSnapshotApplied=false,bufferSnapshotApplied=false;
   const insuranceFunding=buildInsuranceFunding(),pendingBills={};
+  let januaryMortgageReserved=0;
   const discretionaryOrder=["Food","Fuel","Spending Money"]; // Entire spendable category: no carry-forward or catch-up.
   const essentialOrder=["Next Mortgage","Girlfriend Rent","Car","EV","Insurance","Student Loan","Utilities"];
   const pendingTotal=()=>roundMoney(Object.values(pendingBills).reduce((a,b)=>a+b,0));
@@ -355,7 +391,7 @@ function recalculatePlan(){
   const finishRow=r=>{r["Unfunded Bills Balance"]=pendingTotal();r["Mortgage Balance"]=roundMoney(mortgage);r["Equity @ $400k"]=roundMoney(propertyValue-mortgage);r["Credit Cards Balance"]=roundMoney(usaa);r["Car Balance"]=roundMoney(car);r["EV Balance"]=roundMoney(ev);r["Personal Buffer Balance"]=roundMoney(buffer);r["Pearl Reserve Balance"]=roundMoney(funds.pearlReserve);r["Commercial Fund Balance"]=roundMoney(funds.commercialFund);r["Refinance Target"]=refinanceTarget;return r};
   const applyLoanSnapshot=date=>{
     mortgage=roundMoney(loanSnapshot.mortgage);car=roundMoney(loanSnapshot.bmw);ev=roundMoney(loanSnapshot.ev);
-    const r=makeRow(date,"Actual loan principal reset",0,"Mortgage, BMW, and EV loan balances updated from October 2026 statements. Earlier scheduled repayments are not subtracted again.");
+    const r=makeRow(date,"Actual loan principal reset",0,date===decemberRecoveryDate?"BMW and EV statement balances updated December 8; last entered mortgage principal carried forward (not a new statement). Earlier scheduled repayments are not subtracted again.":"Loan principal snapshot updated. Earlier scheduled repayments are not subtracted again.");
     r._isActualSnapshot=true;r._isActualLoanSnapshot=true;PLAN.push(finishRow(r));loanSnapshotApplied=true;
   };
   const applyCreditCardSnapshot=date=>{usaa=roundMoney(creditCardSnapshot.balance);const timing=creditCardSnapshot.phase==="after"?"after the 4:00 PM cutoff":"before the 4:00 PM cutoff";const r=makeRow(date,"Actual Credit Cards balance",0,`Actual Credit Cards balance updated to ${money(usaa)} ${timing}. Only later plan moves are calculated from this balance.`);r._isActualSnapshot=true;r._isActualCardSnapshot=true;PLAN.push(finishRow(r));cardSnapshotApplied=true};
@@ -403,6 +439,14 @@ function recalculatePlan(){
   for(let cursor=new Date(start);cursor<=end;cursor.setUTCDate(cursor.getUTCDate()+1)){
     if(cursor.getTime()===start.getTime())continue;
     const date=isoDate(cursor),month=date.slice(0,7),day=cursor.getUTCDate();
+    if(date===decemberRecoveryDate){
+      // December mortgage, cars, and other bills were confirmed paid, except GEICO.
+      // Do not carry a historical projected shortage or imaginary December rent reserve into recovery.
+      for(const key of Object.keys(pendingBills))delete pendingBills[key];
+      evReserved=0;
+      for(const item of insuranceFunding)if(item.date<date)item.funded=item.amount;
+      if(!loanSnapshotApplied&&loanSnapshot.date===date)applyLoanSnapshot(date);
+    }
     if(!cardSnapshotApplied&&(creditCardSnapshot.date<date||(creditCardSnapshot.date===date&&creditCardSnapshot.phase==="before")))applyCreditCardSnapshot(date);
     if(!bufferSnapshotApplied&&(personalBufferSnapshot.date<date||(personalBufferSnapshot.date===date&&personalBufferSnapshot.phase==="before")))applyPersonalBufferSnapshot(date);
     applyFundSnapshots(date,"before");
@@ -422,7 +466,10 @@ function recalculatePlan(){
       }
       PLAN.push(finishRow(r));PLAN.push(...milestoneRows.splice(0));
     }
-    if(day===5){
+    if(date==="2026-12-05"){
+      const r=makeRow(date,"December rent received and spent",0,"The $2,850 December rent has already been spent. Do not count it as available for January's mortgage or savings.");
+      PLAN.push(finishRow(r));
+    }else if(day===5){
       const rentBeforeRefi=date<"2027-07-01"?currentRent:futureRent;
       const rent=secondVaOwned?futureRent+secondVaRent:rentBeforeRefi;
       const r=makeRow(date,secondVaOwned?"Pearl + second four-unit rent":"Pearl rent",rent,"Use rent for property payments first, then follow the active priority.");
@@ -443,6 +490,49 @@ function recalculatePlan(){
     if(cursor.getTime()===nextPayday.getTime()){
       const ordinal=monthlyPaycheckCount[month]||0;monthlyPaycheckCount[month]=ordinal+1;
       const income=paycheckIncomeForDate(date,paycheckDefault);
+      if(date===decemberRecoveryDate||date==="2026-12-22"){
+        // Two December paydays need to rebuild January's mortgage funding from zero.
+        const r=makeRow(date,"Paycheck  |  December recovery",income,"");
+        let left=roundMoney(income);
+        const take=(key,wanted)=>{
+          wanted=roundMoney(Math.max(0,wanted));
+          const got=roundMoney(Math.min(left,wanted));
+          r[key]=roundMoney((r[key]||0)+got);left=roundMoney(left-got);
+          return got;
+        };
+        const insurance=roundMoney(insuranceFunding.reduce((sum,item)=>{
+          const idx=item.checks.indexOf(date);return sum+(idx<0?0:item.parts[idx]);
+        },0));
+        const paidInsurance=take("Insurance",insurance+(pendingBills.Insurance||0));
+        pendingBills.Insurance=roundMoney(Math.max(0,insurance+(pendingBills.Insurance||0)-paidInsurance));
+        creditInsurance(paidInsurance,date);
+        // Food and work travel are protected before voluntary debt transfers.
+        take("Food",food/2);take("Fuel",fuel/2);
+        const carNeed=roundMoney(Math.min(car,carMinimum/2+(pendingBills.Car||0)));
+        const carPaid=take("Car",carNeed);car=roundMoney(Math.max(0,car-carPaid));pendingBills.Car=roundMoney(carNeed-carPaid);
+        const evNeed=roundMoney(Math.min(Math.max(0,ev-evReserved),evMinimum/2+(pendingBills.EV||0)));
+        const evPaid=take("EV",evNeed);evReserved=roundMoney(evReserved+evPaid);pendingBills.EV=roundMoney(evNeed-evPaid);
+        for(const [key,base] of [["Girlfriend Rent",350],["Utilities",utilities/2]]){
+          const need=roundMoney(base+(pendingBills[key]||0));const got=take(key,need);pendingBills[key]=roundMoney(need-got);
+        }
+        const mortgageNeed=roundMoney(Math.max(0,mortgagePiti-januaryMortgageReserved));
+        const mortgagePaid=take("Next Mortgage",mortgageNeed);
+        januaryMortgageReserved=roundMoney(januaryMortgageReserved+mortgagePaid);
+        // Show remaining mortgage need only as a funding gap on the final December check.
+        if(date==="2026-12-22")pendingBills["Next Mortgage"]=roundMoney(Math.max(0,mortgagePiti-januaryMortgageReserved));
+        if(pendingTotal()===0&&januaryMortgageReserved>=mortgagePiti){
+          take("Spending Money",personal/2);
+          sendToPriority(r,left,date);
+        }
+        r["Extra Income Needed"]=pendingTotal();
+        const mortgageLeft=roundMoney(Math.max(0,mortgagePiti-januaryMortgageReserved));
+        r["What To Send"]=`December recovery: rent already spent; December mortgage and car payments already paid. Fund GEICO and work/living essentials, then reserve January obligations. January mortgage reserved: ${money(januaryMortgageReserved)} of ${money(mortgagePiti)} planning budget; ${money(mortgageLeft)} still to reserve.`+(pendingTotal()>0?` UNFUNDED obligations: ${money(pendingTotal())}. Confirm the next check and contact the lender before due dates if short.`:"");
+        const allocated=roundMoney(allocationKeys.reduce((sum,key)=>sum+Math.max(0,Number(r[key]||0)),0));
+        if(allocated>income+0.001)throw new Error("December recovery allocation exceeded income on "+date);
+        PLAN.push(finishRow(r));PLAN.push(...milestoneRows.splice(0));
+        nextPayday.setUTCDate(nextPayday.getUTCDate()+14);
+        continue;
+      }
       const r=makeRow(date,ordinal>=2?"Paycheck  |  3rd check month":"Paycheck",income,"Fund the listed realistic bills, then send every remaining dollar to the current highest priority.");
       let fixed=0;
       if(date==="2026-09-01"){
@@ -551,7 +641,7 @@ function recalculatePlan(){
     setInputValue(label,liveInputs[key],date?`Payday: ${friendly(date)}. Saved to this date; boxes advance after the next payday's 4:00 PM Eastern cutoff.`:"No further payday within the December 2029 projection.");
   }
   setInputValue("Credit Cards balance",liveInputs.usaaBalance,`Actual balance snapshot for ${friendly(creditCardSnapshot.date)} ${creditCardSnapshot.phase==="after"?"after":"before"} the 4:00 PM cutoff. Completed payments are not subtracted again.`);
-  setInputValue("Current Pearl mortgage balance",loanSnapshot.mortgage,`Statement balance snapshot for ${friendly(loanSnapshot.date)}; edit this when you receive an updated principal amount.`);
+  setInputValue("Current Pearl mortgage balance",loanSnapshot.mortgage,loanSnapshot.date===decemberRecoveryDate?"Last entered mortgage principal carried forward; update with current statement.":`Statement balance snapshot for ${friendly(loanSnapshot.date)}; edit this when you receive an updated principal amount.`);
   setInputValue("Current BMW loan balance",loanSnapshot.bmw,`Statement snapshot for ${friendly(loanSnapshot.date)}; BMW base payment budget remains unchanged.`);
   setInputValue("Current EV loan balance",loanSnapshot.ev,`Loan principal snapshot for ${friendly(loanSnapshot.date)}; note rate 9.19%, APR 9.66%.`);
   setInputValue("Car insurance",liveInputs.insuranceRenewal,"Only used as a planning estimate from April 2027 onward. The real insurer schedule for Oct 2026-Mar 2027 is separately recorded in Bills.");
@@ -650,6 +740,10 @@ function renderPearlProgress(){const r=currentBalanceRow(),start=Number(DATA.der
 
 
 
+
+
+
+
 function rowKey(r){return`sheet-row-${r._sheetRow}`}function isDone(r){try{return localStorage.getItem(rowKey(r))==="1"}catch(e){return false}}function toggleDone(r){try{localStorage.setItem(rowKey(r),isDone(r)?"0":"1")}catch(e){}renderDashboardMoves();renderPayday()}
 function planCard(r){const today=todayISO(),next=nextFutureDate(),c=["plan-card"];if(r.Date===today)c.push("today");else if(r.Date===next)c.push("next");let badge=r.Date===today?'<div class="badge current">Today</div>':r.Date===next?'<div class="badge">Next date</div>':"";const a=accountAllocationsHTML([r]);const done=isDone(r);return`<div class="${c.join(" ")}"><div class="plan-head"><div>${badge}<div class="plan-date">${friendly(r.Date)}</div><div class="plan-source">${r.Source}  |  Plan row ${r._sheetRow}</div></div><div class="plan-income">${Number(r.Income)>0?money(Number(r.Income))+" in":r._isInsuranceDue?"Payment reminder":r.Source.includes("refinance target")?"Milestone":"Balance update"}</div></div>${a?'<div class="allocs">'+a+'</div>':Number(r.Income)>0?'<div class="plan-note">No money available to allocate; edit this paycheck amount in Inputs.</div>':''}<div class="balance-strip"><div class="balance-pill"><span>Mortgage after</span><b>${money(Number(r["Mortgage Balance"]))}</b></div><div class="balance-pill"><span>Credit Cards after</span><b>${money(Number(r["Credit Cards Balance"]))}</b></div><div class="balance-pill"><span>BMW after</span><b>${money(Number(r["Car Balance"]))}</b></div><div class="balance-pill"><span>EV after</span><b>${money(Number(r["EV Balance"]||0))}</b></div><div class="balance-pill"><span>Personal buffer</span><b>${money(Number(r["Personal Buffer Balance"]||0))}</b></div><div class="balance-pill"><span>Pearl reserve</span><b>${money(Number(r["Pearl Reserve Balance"]||0))}</b></div><div class="balance-pill"><span>Commercial fund</span><b>${money(Number(r["Commercial Fund Balance"]||0))}</b></div></div>${Number(r["Unfunded Bills Balance"])>0?`<div class="plan-note red">Unfunded bills carried forward: ${money(r["Unfunded Bills Balance"])}. Catch-up comes before extra debt payments or saving.</div>`:""}${Number(r["Extra Income Needed"])>0?`<div class="plan-note red">Shortfall: ${money(Number(r["Extra Income Needed"]))}. Listed bills exceed this income; do not treat this row as fully funded.</div>`:""}<div class="plan-note">${r["What To Send"]||""}</div><div class="check-row ${done?"done":""}" data-row="${r._sheetRow}"><span class="check"></span><span>Mark this plan row completed (visual only)</span></div></div>`}
 function bindChecks(host){host.querySelectorAll(".check-row").forEach(el=>el.onclick=()=>{const r=PLAN.find(x=>String(x._sheetRow)===el.dataset.row);if(r)toggleDone(r)})}
@@ -696,7 +790,7 @@ document.querySelectorAll(".nav-btn").forEach(b=>b.onclick=()=>switchTab(b.datas
 let lastDashboardTimeState="";
 function syncNextPaycheckEditor(){const nextDate=nextEditablePaycheckDate();if(nextDate===activePaycheckInputDate)return false;if(activePaycheckInputDate&&!Object.prototype.hasOwnProperty.call(paycheckIncomes,activePaycheckInputDate)){paycheckIncomes[activePaycheckInputDate]=roundMoney(liveInputs.nextPaycheck);savePaycheckIncomes()}activePaycheckInputDate=nextDate;for(const key of Object.keys(paycheckEditorOffsets))liveInputs[key]=paycheckIncomeForDate(paycheckEditorDate(key),inputNumber("Typical paycheck",3000));recalculatePlan();renderBalances();renderBufferProgress();renderCardsProgress();renderCarProgress();renderPearlProgress();renderDashboardMoves();renderPayday();renderInputs();return true}
 function tick(){syncNextPaycheckEditor();todayLine.textContent=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",weekday:"long",month:"long",day:"numeric",year:"numeric"}).format(new Date());renderHeroCards();const state=`${todayISO()}-${todaysGoalsAreActive()?"before":"after"}`;if(state!==lastDashboardTimeState){lastDashboardTimeState=state;renderBalances();renderBufferProgress();renderCardsProgress();renderCarProgress();renderPearlProgress();renderDashboardMoves()}}
-function init(){recalculatePlan();sourceNote.textContent="$3,000 biweekly  |  exact plan through December 2029  |  January 2030 reset checkpoint";renderBalances();renderBufferProgress();renderCardsProgress();renderCarProgress();renderPearlProgress();renderDashboardMoves();renderPayday();renderBills();renderInputs();tick()}
+function init(){recalculatePlan();sourceNote.textContent="December 8 recovery update  |  $3,000 typical biweekly estimate  |  no speculative trading  |  plan through December 2029";renderBalances();renderBufferProgress();renderCardsProgress();renderCarProgress();renderPearlProgress();renderDashboardMoves();renderPayday();renderBills();renderInputs();tick()}
 function exportBudgetBackup(){
  const keys=[cashStorageKey,cardStorageKey,loanStorageKey,creditCardSnapshotStorageKey,personalBufferSnapshotStorageKey,paycheckIncomeStorageKey,...Object.values(editableStorageKeys),...Object.keys(fundDefinitions).map(k=>"wealth-plan-"+k+"-snapshot-v1")];
  const data={version:2,createdAt:new Date().toISOString(),storage:{}};
