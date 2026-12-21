@@ -41,7 +41,7 @@ section{margin:23px 0}.section-head{margin-bottom:9px}.section-sub{font-size:11p
 .bill-meta{display:grid;gap:5px;margin-top:9px;padding-top:9px;border-top:1px solid var(--line)}.bill-meta div{font-size:10.5px;color:var(--dim);line-height:1.4}.bill-meta b{color:var(--text);font-weight:500}
 .input-card{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:11px;margin-bottom:7px}.input-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.input-label{font-size:12px}.input-value{font-family:'IBM Plex Mono',monospace;font-size:12px;text-align:right}.input-note{font-size:10.5px;color:var(--dim);line-height:1.4;margin-top:4px}
 .editable-money{display:flex;align-items:center;gap:3px;color:var(--gold);font-family:'IBM Plex Mono',monospace;font-size:12px}.editable-money input{width:108px;border:1px solid rgba(201,161,95,.42);border-radius:8px;background:var(--panel3);color:var(--gold);font:inherit;text-align:right;padding:7px 8px;outline:none}.editable-money input:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(201,161,95,.12)}
-.bottom-nav{position:fixed;left:0;right:0;bottom:0;background:rgba(15,23,32,.94);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:7px 8px calc(7px + env(safe-area-inset-bottom));z-index:20}.nav-inner{max-width:820px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.nav-btn{border:0;background:transparent;color:var(--dim);padding:8px 4px;border-radius:10px;font-size:10px;line-height:1.2}.nav-btn.active{background:var(--panel2);color:var(--gold);font-weight:600}
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;background:rgba(15,23,32,.94);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:7px 8px calc(7px + env(safe-area-inset-bottom));z-index:20}.nav-inner{max-width:820px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.nav-btn{border:0;background:transparent;color:var(--dim);padding:8px 4px;border-radius:10px;font-size:10px;line-height:1.2}.nav-btn.active{background:var(--panel2);color:var(--gold);font-weight:600}
 
 
 
@@ -56,6 +56,20 @@ section{margin:23px 0}.section-head{margin-bottom:9px}.section-sub{font-size:11p
 .progress-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.progress-meta div{background:var(--panel3);border-radius:9px;padding:8px}.progress-meta span{display:block;color:var(--dim);font-size:8.5px;text-transform:uppercase;margin-bottom:3px}.progress-meta b{font-family:'IBM Plex Mono',monospace;font-size:11px}
 .footer{font-size:10px;color:var(--dim);line-height:1.5;text-align:center;margin:20px 0}
 @media(min-width:680px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.balance-strip{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* Deal Analyzer tab (added). Uses the existing palette and card styles. */
+#dealTab small{display:block;font-size:10px;color:var(--dim);line-height:1.4;margin-top:2px}
+#dealTab .move-line{align-items:flex-start}#dealTab .move-line span:first-child{min-width:0}#dealTab .move-line span:last-child{text-align:right;flex:none;max-width:48%}
+#dealTab .card .move-line{margin-top:6px}
+.dpill{display:inline-block;padding:3px 8px;border-radius:999px;font-size:10px;font-weight:600;background:rgba(224,164,88,.16);color:var(--warn);white-space:nowrap}.dpill.ok{background:rgba(99,170,145,.18);color:var(--green)}.dpill.no{background:rgba(219,124,116,.16);color:var(--red)}
+.dx{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden}.dx summary{padding:12px;font-size:12.5px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}.dx summary::-webkit-details-marker{display:none}.dx summary:after{content:"+";color:var(--gold)}.dx[open] summary:after{content:"\2212"}.din{padding:0 12px 12px}
+.dmut{font-size:11px;color:var(--dim);line-height:1.45;margin:8px 0}
+.dsub{margin-top:12px;font-size:12px}
+.dgate{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line);font-size:11px;line-height:1.45;color:var(--dim)}.dgate i{font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:700;padding:2px 6px;border-radius:6px;background:var(--panel3);flex:none}.dgate.ok i{color:var(--green)}.dgate.no i{color:var(--red)}
+.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}.df label{display:block;font-size:10px;color:var(--dim);margin-bottom:3px}
+.df input,#dealTab textarea{width:100%;min-width:0;border:1px solid rgba(201,161,95,.42);border-radius:8px;background:var(--panel3);color:var(--text);padding:8px;font:inherit;font-size:16px}
+.dbtn{border:0;border-radius:10px;background:var(--gold);color:var(--ink);font-weight:700;font-size:12px;padding:10px 14px;margin:6px 8px 0 0}.dbtn.alt{background:var(--panel3);color:var(--text);border:1px solid var(--line)}
+.drowb{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid var(--line);color:var(--text);padding:10px 8px;font-size:12px;border-radius:10px}.drowb:first-of-type{border-top:0}.drowb span{min-width:0}.drowb span:last-child{text-align:right;flex:none}.drowb[aria-pressed=true]{background:var(--panel2)}
+.dscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}#dealTab table{border-collapse:collapse;width:100%;font-size:11px}#dealTab th,#dealTab td{padding:7px 8px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}#dealTab th:first-child,#dealTab td:first-child{text-align:left;color:var(--dim)}#dealTab th{color:var(--dim);font-weight:600;font-size:10px}
 </style>
 </head>
 <body>
@@ -88,9 +102,10 @@ section{margin:23px 0}.section-head{margin-bottom:9px}.section-sub{font-size:11p
   <main id="paydayTab" class="tab"><section style="margin-top:8px"><div class="section-head"><div class="section-title">PAYDAY PLAN</div><div class="section-sub">Exact main columns through December 2029, including after-move balances and "What To Send."</div></div><div class="toolbar"><button class="filter-btn active" data-filter="upcoming">Upcoming</button><button class="filter-btn" data-filter="all">All rows</button><button class="filter-btn" data-filter="2027">2027</button><button class="filter-btn" data-filter="2028">2028</button><button class="filter-btn" data-filter="2029">2029</button></div><div id="paydayList"></div></section></main>
   <main id="billsTab" class="tab"><section style="margin-top:8px"><div class="section-head"><div class="section-title">BILL SCHEDULE</div><div class="section-sub">Car insurance installments reflect the updated insurer payment plan, including October already paid. From April 2027 onward, $364.13 continues monthly as a planning estimate until you update it.</div></div><div id="billList"></div></section></main>
   <main id="inputsTab" class="tab"><section style="margin-top:8px"><div class="section-head"><div class="section-title">Debts & Property  -  Plan Inputs</div><div class="section-sub">Current values and notes.</div></div><div id="inputList"></div></section><section><div class="section-head"><div class="section-title">Credit card balances</div><div class="section-sub">Edit individual credit card balances. Card totals update the planned balance and payoff estimate.</div></div><div id="accountEditor"></div></section><section><div class="section-head"><div class="section-title">Balance backup</div><div class="section-sub">Export saves your device's balances, current loan snapshot, and paycheck overrides as a JSON file. Restore imports that file on this device. Do not publish the backup in a public GitHub repository.</div></div><button id="exportBackup" class="filter-btn" type="button">Download backup</button> <button id="importBackup" class="filter-btn" type="button">Restore backup</button><input type="file" id="backupFile" accept="application/json,.json" hidden><div id="backupStatus" class="section-sub"></div></section><section><div class="section-head"><div class="section-title">Plan summary</div></div><div id="summaryList"></div></section><section><div class="section-head"><div class="section-title">Property / utility summary</div></div><div id="propertyList"></div></section></main>
+  <main id="dealTab" class="tab"></main>
   <div class="footer">Detailed rows stop after December 2029. Editable current balances still save on this device and recalculate the plan through that checkpoint.</div>
 </div>
-<nav class="bottom-nav"><div class="nav-inner"><button class="nav-btn active" data-tab="dashboardTab">Dashboard</button><button class="nav-btn" data-tab="paydayTab">Payday Plan</button><button class="nav-btn" data-tab="billsTab">Bills</button><button class="nav-btn" data-tab="inputsTab">Inputs</button></div></nav>
+<nav class="bottom-nav"><div class="nav-inner"><button class="nav-btn active" data-tab="dashboardTab">Dashboard</button><button class="nav-btn" data-tab="paydayTab">Payday Plan</button><button class="nav-btn" data-tab="billsTab">Bills</button><button class="nav-btn" data-tab="inputsTab">Inputs</button><button class="nav-btn" data-tab="dealTab">Deal Analyzer</button></div></nav>
 <script>
  // Balances and scheduled expenses are based on current account entries; pay and long-term targets remain separately editable.
 const DATA={"planRows":[],"billRows":[{"Date / Timing":"1st of month","Bill / Budget":"Mortgage PITI","Amount":3622.96,"Funded From":"Prior month's 2 normal paychecks","Rule":"$1,811.48 from each normal paycheck"},{"Date / Timing":"1st of month","Bill / Budget":"Car payment","Amount":644,"Funded From":"Prior month's 2 normal paychecks","Rule":"$322 from each normal paycheck"},{"Date / Timing":"Early month","Bill / Budget":"Utilities","Amount":400,"Funded From":"Prior month's 2 normal paychecks","Rule":"$200/check; covers water + sewer + both electric + natural gas"},{"Date / Timing":"10th","Bill / Budget":"Credit Cards","Amount":"Pay off by 9/15/2026","Funded From":"8/18 + 9/1 + 9/15 income","Rule":"Ring charge is included in Credit Cards balance; after payoff this category disappears and money redirects to Pearl"},{"Date / Timing":"18th","Bill / Budget":"Car insurance","Amount":300,"Funded From":"First normal paycheck of month","Rule":"Fund full $300 before the 18th"},{"Date / Timing":"Flexible","Bill / Budget":"Food","Amount":350,"Funded From":"Two normal paychecks","Rule":"$175/check"},{"Date / Timing":"Flexible","Bill / Budget":"Fuel","Amount":100,"Funded From":"Two normal paychecks","Rule":"$50/check"},{"Date / Timing":"5th","Bill / Budget":"Rent income","Amount":2850,"Funded From":"Tenant rent","Rule":"Send to Pearl; increases to $4,000 starting July 2027"}],"inputRows":[{"label":"Starting mortgage balance","value":384684,"notes":"8/16/2026 starting point"},{"label":"Mortgage rate","value":0.0625,"notes":"6.25%"},{"label":"Mortgage payment (PITI)","value":3622.96,"notes":"Due 1st"},{"label":"P&I portion","value":2370,"notes":"Used to estimate scheduled principal"},{"label":"Current rent","value":2850,"notes":"Paid on the 5th"},{"label":"Typical paycheck","value":3000,"notes":"Biweekly after 8/18/2026"},{"label":"Next paycheck target","value":3400,"notes":"$2,756 Credit Cards + $644 car; $0 to next mortgage"},{"label":"VA income","value":824.49,"notes":"Monthly on 1st starting January 2027; historical payments unchanged."},{"label":"Car balance","value":29200,"notes":"7.9% APR; $644/mo due 1st"},{"label":"Credit Cards balance","value":3395,"notes":"Includes the $780 ring charge; $2,756 on 9/1 leaves $639 for 9/15"},{"label":"Car insurance","value":300,"notes":"Monthly due 18th"},{"label":"Food","value":350,"notes":"Monthly estimate"},{"label":"Fuel","value":100,"notes":"Monthly estimate"},{"label":"Utilities","value":400,"notes":"Water + sewer + Unit 3 electric + common electric + natural gas"},{"label":"Car payment","value":644,"notes":"Monthly due 1st"},{"label":"Future rent","value":4000,"notes":"Begins July 2027; paid on the 5th"}],"summaryRows":[{"label":"Next paycheck minimum","value":3400},{"label":"Next paycheck  to  Credit Cards","value":2756},{"label":"Next paycheck  to  Car","value":644},{"label":"Next paycheck  to  Mortgage","value":0},{"label":"Sep 15 mortgage catch-up","value":772.96},{"label":"Monthly utilities budget","value":400},{"label":"Current rent","value":2850},{"label":"Future rent starting Jul 2027","value":4000},{"label":"Extra-principal target","value":4000},{"label":"Planning note","value":"Credit Cards first; then surplus goes to Pearl principal."},{"label":"Credit Cards target payoff","value":"9/15/2026"}],"propertyRows":[{"label":"Property value assumption","value":400000},{"label":"Current utility bills shown","value":336.62},{"label":"Utility cushion","value":63.38}],"derived":{"principal2027":56256.48,"pearlTarget":260000,"pearlStart":384684,"pearlTargetDate":"2028-08-01"},"source":{"title":"Pearl Road plan  -  original app look, extended to $260k","driveId":"1b6qwBzFik8It2d4rkCfTHOJER5n2jPpF","snapshotDate":"2026-08-23"}};
@@ -802,7 +817,7 @@ function syncNextPaycheckEditor(){const nextDate=nextEditablePaycheckDate();if(n
 function tick(){syncNextPaycheckEditor();todayLine.textContent=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",weekday:"long",month:"long",day:"numeric",year:"numeric"}).format(new Date());renderHeroCards();const state=`${todayISO()}-${todaysGoalsAreActive()?"before":"after"}`;if(state!==lastDashboardTimeState){lastDashboardTimeState=state;renderBalances();renderBufferProgress();renderCardsProgress();renderCarProgress();renderPearlProgress();renderDashboardMoves()}}
 function init(){recalculatePlan();sourceNote.textContent="December 8 recovery update  |  $3,000 typical biweekly estimate  |  no speculative trading  |  plan through December 2029";renderBalances();renderBufferProgress();renderCardsProgress();renderCarProgress();renderPearlProgress();renderDashboardMoves();renderPayday();renderBills();renderInputs();tick()}
 function exportBudgetBackup(){
- const keys=[cashStorageKey,cardStorageKey,loanStorageKey,creditCardSnapshotStorageKey,personalBufferSnapshotStorageKey,paycheckIncomeStorageKey,...Object.values(editableStorageKeys),...Object.keys(fundDefinitions).map(k=>"wealth-plan-"+k+"-snapshot-v1")];
+ const keys=["deal-analyzer-v1",cashStorageKey,cardStorageKey,loanStorageKey,creditCardSnapshotStorageKey,personalBufferSnapshotStorageKey,paycheckIncomeStorageKey,...Object.values(editableStorageKeys),...Object.keys(fundDefinitions).map(k=>"wealth-plan-"+k+"-snapshot-v1")];
  const data={version:2,createdAt:new Date().toISOString(),storage:{}};
  for(const key of keys){try{data.storage[key]=localStorage.getItem(key)}catch(e){}}
  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="wealth-plan-backup-"+todayISO()+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
@@ -812,12 +827,309 @@ importBackup.addEventListener("click",()=>backupFile.click());
 backupFile.addEventListener("change",async()=>{
  const file=backupFile.files&&backupFile.files[0];if(!file)return;
  try{const data=JSON.parse(await file.text());if(data.version!==2||!data.storage||typeof data.storage!=="object")throw Error("Not a Budget v2 backup");
-  const permitted=new Set([cashStorageKey,cardStorageKey,loanStorageKey,creditCardSnapshotStorageKey,personalBufferSnapshotStorageKey,paycheckIncomeStorageKey,...Object.values(editableStorageKeys),...Object.keys(fundDefinitions).map(k=>"wealth-plan-"+k+"-snapshot-v1")]);
+  const permitted=new Set(["deal-analyzer-v1",cashStorageKey,cardStorageKey,loanStorageKey,creditCardSnapshotStorageKey,personalBufferSnapshotStorageKey,paycheckIncomeStorageKey,...Object.values(editableStorageKeys),...Object.keys(fundDefinitions).map(k=>"wealth-plan-"+k+"-snapshot-v1")]);
   for(const [key,val] of Object.entries(data.storage))if(permitted.has(key)&&typeof val==="string")localStorage.setItem(key,val);
   backupStatus.textContent="Backup restored. Reloading with saved balances.";location.reload();
  }catch(e){backupStatus.textContent="Could not restore: "+e.message}
 });
 init();setInterval(tick,1000);
+</script>
+<script>
+/* Acquisition engine used by the Deal Analyzer tab */
+/* Acquisition analyzer engine v2. Monthly dollars unless noted. Pre-approval math only; never an approval.
+   Three separate questions: ELIGIBILITY (lender rules), READINESS (cash and paperwork), QUALITY (is the deal worth doing). */
+(function (root) {
+const PRODUCTS = {
+  VA:   { name: 'VA', owner: true,  min: 1, max: 4, resMonths: 3, dtiKey: 'dtiVA',   rateKey: 'rVA' },
+  FHA:  { name: 'FHA', owner: true, min: 1, max: 4, resMonths: 3, dtiKey: 'dtiFHA',  rateKey: 'rFHA' },
+  CONV: { name: 'Conventional', owner: true, min: 1, max: 4, resMonths: 6, dtiKey: 'dtiCONV', rateKey: 'rCONV' },
+  HOME: { name: 'HomeReady 5%', owner: true, min: 1, max: 4, resMonths: 6, dtiKey: 'dtiCONV', rateKey: 'rCONV' },
+  INV:  { name: 'Investor conv.', owner: false, min: 1, max: 4, resMonths: 6, dtiKey: 'dtiCONV', rateKey: 'rINV' },
+  DSCR: { name: 'DSCR loan', owner: false, min: 1, max: 8, resMonths: 6, dtiKey: null, rateKey: 'rDSCR', points: 0.01, lenderDSCR: 'dscrLoanMin' },
+  COMM: { name: 'Commercial', owner: false, min: 5, max: 999, resMonths: 6, dtiKey: null, rateKey: 'rCOMM', points: 0.01, amort: 25, lenderDSCR: 'commMin' }
+};
+const pmt = (r, n, P) => r === 0 ? P / n : P * r / (1 - Math.pow(1 + r, -n));
+function usd(n) { return (n < 0 ? '-$' : '$') + Math.round(Math.abs(n)).toLocaleString('en-US'); }
+function minDownPct(k, units, P, a) {
+  if (k === 'VA') return Math.max(0, (0.25 * P - a.vaRem) / P);
+  if (k === 'FHA') return 0.035;
+  if (k === 'CONV') return a.underwriting === 'manual' ? (units === 1 ? 0.05 : units === 2 ? 0.15 : 0.25) : 0.05; // DU: 95% LTV on 1-4 unit principal residences; manual: 2-unit 85%, 3-4 unit 75%
+  if (k === 'HOME') return units === 1 ? 0.03 : 0.05;
+  if (k === 'INV') return units === 1 ? 0.15 : 0.25;
+  return 0.25;
+}
+function analyze(a, k, P, nc) {
+  const pr = PRODUCTS[k], U = a.units, occ = pr.owner;
+  // ---- operating numbers: while you live there, and when every unit is rented
+  const tax = a.taxInsMonthly != null ? a.taxInsMonthly * 0.7 : P * a.taxRate / 12;
+  const ins = a.taxInsMonthly != null ? a.taxInsMonthly * 0.3 : a.insPerUnit * U / 12;
+  const opex = gprX => ({ maint: gprX * a.maint, capex: gprX * a.capex });
+  const gprO = a.rent * (occ ? U - 1 : U), egiO = gprO * (1 - a.vac), oO = opex(gprO);
+  const mgmtO = occ ? 0 : egiO * a.mgmt;
+  const noiO = egiO - tax - ins - a.util - oO.maint - oO.capex - mgmtO;
+  const gprF = a.rent * U, egiF = gprF * (1 - a.vac), oF = opex(gprF);
+  const noiF = egiF - tax - ins - a.util - oF.maint - oF.capex - egiF * a.mgmt;
+  // ---- loan
+  const downPct = Math.min(1, Math.max(a.downPct, minDownPct(k, U, P, a)));
+  const down = P * downPct, base = P - down, ltv = base / P;
+  let loan = base, fee = 0;
+  if (k === 'FHA') { fee = base * 0.0175; loan = base + fee; }
+  if (k === 'VA' && !a.vaExempt) { fee = base * (downPct < 0.05 ? 0.033 : downPct < 0.10 ? 0.015 : 0.0125); loan = base + fee; }
+  const rate = a[pr.rateKey], n = (pr.amort || 30) * 12, r = rate / 12, pi = pmt(r, n, loan);
+  let mi = 0;
+  if (k === 'FHA') mi = base * (ltv > 0.95 ? 0.0055 : 0.005) / 12;
+  if ((k === 'CONV' || k === 'HOME' || k === 'INV') && ltv > 0.8) mi = base * a.pmi / 12;
+  const ds = pi + mi, pitia = ds + tax + ins;
+  let bal = loan, int1 = 0, prin1 = 0, int5 = 0, prin5 = 0;
+  for (let m = 0; m < 60; m++) { const i = bal * r, pp = pi - i; if (m < 12) { int1 += i; prin1 += pp; } int5 += i; prin5 += pp; bal -= pp; }
+  const dep = P * 0.8 / 27.5 / 12, taxable = noiO - int1 / 12 - dep;
+  const cfO = noiO - ds, cfF = noiF - ds;
+  const cfAfter = cfO - Math.max(0, taxable) * a.taxBracket;
+  // ---- cash
+  const closing = P * a.closePct + loan * (pr.points || 0);
+  const cashIn = down + closing + a.rehab;
+  // VA Lenders Handbook ch.4: 6 months PITI when rent from the 2-4 unit subject counts, 3 months PITI for each other rental whose rent counts
+  const otherP = a.otherPITIA != null ? a.otherPITIA : (a.pearlPITI || 0);
+  const resReq = k === 'VA' ? 6 * pitia + 3 * otherP : pr.resMonths * pitia + ((k === 'CONV' || k === 'HOME' || k === 'INV') ? 0.02 * a.otherBal : 0);
+  const reqCash = cashIn + resReq;                                  // the lender's cash, closing day and reserves
+  const cushion = a.safety + a.reservePerDoor * U;                  // your own margin, not a lender rule
+  const need = reqCash + cushion;
+  // ---- ELIGIBILITY: only rules a lender applies
+  const E = [], add = (L, id, ok, msg) => L.push({ id, ok, msg });
+  add(E, 'units', U >= pr.min && U <= pr.max, pr.name + ' fits ' + pr.min + '-' + (pr.max > 100 ? '5+' : pr.max) + ' units; this deal has ' + U);
+  let dti = null, dtiLimit = null;
+  if (pr.dtiKey) {
+    const pearlNet = 0.75 * a.pearlRent - a.pearlPITI;
+    let inc = a.income, debt = a.debts;
+    if (pearlNet >= 0 && k !== 'VA') inc += pearlNet; else if (pearlNet < 0) debt -= pearlNet; // VA: rent on the home you leave only offsets its own payment
+    if (occ) { inc += 0.75 * a.rent * (U - 1); debt += pitia; }
+    else { const net = 0.75 * a.rent * U - pitia; if (net >= 0) inc += net; else debt -= net; }
+    dti = debt / inc; dtiLimit = a[pr.dtiKey];
+    const room = dtiLimit * inc - debt;
+    add(E, 'dti', dti <= dtiLimit, 'Debt-to-income ' + (dti * 100).toFixed(1) + '% vs ' + (dtiLimit * 100).toFixed(0) + '% lender limit. 75% of rent counts as income' + (occ ? ' for the other units' : '') + '; Pearl counts as a rental at ' + usd(a.pearlRent) + ' rent' + (dti > dtiLimit ? '. Over by ' + usd(-room) + ' a month of debt' : ''));
+    var dtiExcess = Math.max(0, -room);
+  }
+  if (pr.lenderDSCR) { const need1 = a[pr.lenderDSCR]; const d1 = ds > 0 ? noiF / ds : 99; add(E, 'lenderdscr', d1 >= need1, pr.name + ' lenders size the loan on rent coverage: ' + d1.toFixed(2) + 'x vs ' + need1.toFixed(2) + 'x'); }
+  if (k === 'VA') add(E, 'entitlement', a.vaRem + down >= 0.25 * P - 0.5, 'Remaining entitlement ' + usd(a.vaRem) + ' plus down payment ' + usd(down) + ' must cover 25% of price (' + usd(0.25 * P) + ')');
+  if (k === 'FHA') {
+    add(E, 'fhaOne', !a.fhaOut, a.fhaOut ? 'You already have an FHA loan; FHA allows one at a time in most cases' : 'No other FHA loan outstanding');
+    if (U >= 3) add(E, 'selfsuff', 0.75 * a.rent * U >= pitia, 'Self-sufficiency: 75% of all-unit rent ' + usd(0.75 * a.rent * U) + ' must cover the payment ' + usd(pitia));
+  }
+  if (k === 'HOME') add(E, 'ami', a.income * 12 <= a.amiLimit, 'HomeReady income cap ' + usd(a.amiLimit) + ' per year vs your qualifying income ' + usd(a.income * 12));
+  // ---- READINESS: cash and paperwork
+  const R = [];
+  add(R, 'cash', a.cash >= reqCash, 'Cash for closing and lender reserves ' + usd(reqCash) + ' (down ' + usd(down) + ', closing ' + usd(closing) + ', rehab ' + usd(a.rehab) + ', reserves ' + usd(resReq) + ') vs ' + usd(a.cash) + ' available');
+  const cashGap = Math.max(0, reqCash - a.cash), cushionGap = Math.max(0, need - a.cash);
+  const docs = ['Two years of filed tax returns', 'Two-year history for any overtime or bonus income counted', 'VA certificate of eligibility showing remaining entitlement', 'Signed leases or an appraiser rent schedule for the other units', 'A lease or rent schedule for Pearl so it counts as a rental'];
+  // ---- QUALITY: your preferences, never lender rules
+  const dscrF = ds > 0 ? noiF / ds : 99, cocF = cashIn > 0 ? cfF * 12 / cashIn : null, cocO = cashIn > 0 ? cfO * 12 / cashIn : null;
+  const housing = occ ? Math.max(0, -cfO) : null;                     // what the building costs you to live in
+  const hackOK = !occ || housing <= a.rent;                           // living there must cost less than renting a unit
+  const equity0 = a.arv(P) - P;                                         // value you add (rehab, rents) beyond the price; zero unless you enter evidence
+  const ret5 = cashIn > 0 ? ((occ ? cfO : cfF) * 12 + 4 * cfF * 12 + prin5 + equity0) / cashIn : null;
+  const ret5y = ret5 == null ? null : ret5 / 5;
+  const cost5 = int5 + mi * 60 + closing + fee;
+  let cls = null, why = [];
+  if (!nc) {
+  const strong = cfF > 0 && dscrF >= a.prefDSCR && (cocF == null || cocF >= a.prefCoC) && hackOK;
+  if (strong) cls = 'strong';
+  else {
+    const near = dscrF >= 1.0 || null;
+    const sol = fixes(a, k, P, { dscrF, cfF, cocF, hackOK, housing });
+    const reachable = sol.rentPct != null && sol.rentPct <= 0.15 || sol.price != null && sol.price >= 0.85 * P;
+    cls = ((dscrF >= 1.0 || reachable) && cfF > -a.rent * 0.5) || (ret5y != null && ret5y >= a.prefRet5) ? 'conditional' : 'unattractive';
+  }
+  if (dscrF < a.prefDSCR) why.push('Fully rented coverage ' + dscrF.toFixed(2) + 'x is under your ' + a.prefDSCR.toFixed(2) + 'x target');
+  if (cocF != null && cocF < a.prefCoC) why.push('Fully rented cash on cash ' + (cocF * 100).toFixed(1) + '% is under your ' + (a.prefCoC * 100).toFixed(0) + '% target');
+  if (!hackOK) why.push('Living there costs ' + usd(housing) + ' a month, more than renting a unit at ' + usd(a.rent));
+  }
+  const eligOK = E.every(x => x.ok), readyOK = R.every(x => x.ok);
+  const gates = E.concat(R);
+  return { k, name: pr.name, owner: occ, P, U, tax, ins, util: a.util, egi: egiO, noi: noiO, noiFull: noiF, downPct, down, base, fee, loan, rate, n, pi, mi, pitia, ds, cf: cfO, cfOwner: cfO, cfFull: cfF, cfAfter,
+    int1, prin1, prin5, int5, dep, taxable, closing, rehab: a.rehab, cashIn, resReq, reqCash, cushion, need, dscr: dscrF, dscrFull: dscrF, dti, dtiLimit, dtiExcess: dtiExcess || 0, ltv,
+    cap: noiF * 12 / P, capOwner: noiO * 12 / P, coc: cocF, cocOwner: cocO, roi1: cocO == null ? null : (cfO * 12 + prin1) / cashIn, ret5, ret5y, equity0, cost5, housing, hackOK,
+    elig: { ok: eligOK, items: E }, ready: { ok: readyOK, items: R, cashGap, cushionGap, docs }, quality: { cls, why, dscrF, cocF },
+    gates, ok: eligOK && readyOK, fails: gates.filter(x => !x.ok).map(x => x.id) };
+}
+// ---- solvers. All keep eligibility and readiness intact; only the investment preference moves.
+function maxPrice(a, k) {   // highest price a lender will approve and your cash can close
+  let best = null, lastFail = null;
+  for (let P = 40000; P <= 2500000; P += 2500) { const r = analyze(a, k, P, true); if (r.ok) { best = r; lastFail = null; } else if (best) { lastFail = r; break; } }
+  if (!best) { const f = analyze(a, k, 40000, true); return { best: null, binding: f.fails.length ? f.fails : ['price range'] }; }
+  return { best, binding: lastFail ? lastFail.fails : ['price range'] };
+}
+function maxReasonable(a, k) {   // highest price that is also worth it: eligible, ready and fully rented coverage at your target
+  let best = null;
+  for (let P = 40000; P <= 2500000; P += 2500) { const r = analyze(a, k, P, true); if (r.ok && r.dscrFull >= a.prefDSCR && r.cfFull > 0) best = r; else if (best) break; }
+  return best;
+}
+function minRent(a, k, P, target) {   // lowest rent per unit that reaches the target coverage
+  const t = target == null ? a.prefDSCR : target;
+  for (let rent = 300; rent <= 4000; rent += 10) { const r = analyze(Object.assign({}, a, { rent }), k, P, true); if (r.dscrFull >= t) return rent; }
+  return null;
+}
+function fixes(a, k, P, q) {   // lightweight solve used by the classifier
+  const rent = minRent(a, k, P), mp = maxReasonableLite(a, k, P);
+  return { rent, rentPct: rent == null ? null : rent / a.rent - 1, price: mp };
+}
+function maxReasonableLite(a, k, P) {
+  let lo = 40000, hi = P, best = null;
+  for (let i = 0; i < 18; i++) { const mid = (lo + hi) / 2, r = analyze(a, k, mid, true); if (r.dscrFull >= a.prefDSCR) { best = mid; lo = mid; } else hi = mid; }
+  return best;
+}
+function advice(a, k, P) {   // what specifically has to change
+  const r = analyze(a, k, P), out = [];
+  if (!r.elig.ok) r.elig.items.filter(x => !x.ok).forEach(x => {
+    if (x.id === 'dti') out.push('Lower monthly debt payments by ' + usd(r.dtiExcess) + ', or document more income or rent, to get under the ' + (r.dtiLimit * 100).toFixed(0) + '% limit.');
+    else if (x.id === 'units') out.push('Pick a ' + PRODUCTS[k].name + '-eligible building size.');
+    else out.push(x.msg + '.');
+  });
+  if (r.ready.cashGap > 0) out.push('Save ' + usd(r.ready.cashGap) + ' more for closing and lender reserves' + (r.ready.cushionGap > r.ready.cashGap ? ', or ' + usd(r.ready.cushionGap) + ' to keep your own cushion' : '') + '.');
+  else if (r.ready.cushionGap > 0) out.push('You can close, but you would dip into your own cushion by ' + usd(r.ready.cushionGap) + '.');
+  if (r.quality.cls !== 'strong') {
+    const mr = minRent(a, k, P), mpr = maxReasonableLite(a, k, P);
+    if (r.dscrFull < a.prefDSCR) {
+      if (mpr != null) out.push('Offer ' + usd(mpr) + ' or less (' + (mpr < P ? usd(P - mpr) + ' under the ask' : 'at the ask') + ') to reach ' + a.prefDSCR.toFixed(2) + 'x coverage when fully rented.');
+      if (mr != null) out.push('Or rents of ' + usd(mr) + ' per unit (now ' + usd(a.rent) + ') reach the same coverage.');
+    }
+    if (!r.hackOK) out.push('Living there costs ' + usd(r.housing) + ' a month, more than renting a unit would. Rent the other units higher or lower the price.');
+  }
+  if (!out.length) out.push('Nothing blocks this one. Confirm the numbers with a lender and an appraisal.');
+  return out;
+}
+const api = { PRODUCTS, analyze, maxPrice, maxReasonable, minRent, advice, pmt, usd, minDownPct };
+if (typeof module !== 'undefined') module.exports = api; else root.Acq = api;
+})(typeof window !== 'undefined' ? window : this);
+
+</script>
+<script>
+/* Deal Analyzer tab. Reads the existing app's data (INPUTS, PLAN, loanSnapshot, helpers) and never writes to it.
+   Own storage key: deal-analyzer-v1. */
+(function(){
+var KEY='deal-analyzer-v1',A=window.Acq,host=document.getElementById('dealTab');
+if(!host||!A)return;
+var PK=['VA','FHA','CONV','HOME','INV','DSCR'],CLS={strong:'Strong',conditional:'Conditional',unattractive:'Unattractive'},CORD={strong:0,conditional:1,unattractive:2};
+var ADEF={rVA:.0675,rFHA:.06875,rCONV:.0725,rINV:.08,rDSCR:.0825,rCOMM:.0775,pmi:.009,vac:.06,maint:.05,capex:.05,mgmt:.08,taxRate:.024,insPerUnit:700,util:300,closePct:.03,prefDSCR:1.2,prefCoC:.06,prefRet5:.1,dscrLoanMin:1.1,commMin:1.25,safety:1500,reservePerDoor:0,vaExempt:1,cashOverride:0};
+var TYPES={sfh:{n:'Single-family',units:1,price:140000,rent:1300,rehab:8000},dup:{n:'Duplex',units:2,price:190000,rent:1100,rehab:12000},tri:{n:'Triplex',units:3,price:245000,rent:1100,rehab:16000},four:{n:'Fourplex',units:4,price:300000,rent:1150,rehab:16000}};
+var ODEF={income:0,cardMin:0,evPmt:0,origLoan:0};
+var D=load(),openIds={},cache={},selDraft=null;
+function load(){var d={props:[],sel:null,own:{},a:{}};try{var x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&typeof x==='object'){d.props=Array.isArray(x.props)?x.props.slice(0,12):[];d.sel=x.sel||null;d.own=x.own||{};d.a=x.a||{}}}catch(e){}return d}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function $(n){return(n<0?'-$':'$')+Math.round(Math.abs(n)).toLocaleString('en-US')}
+function pc(v,d){return(v*100).toFixed(d==null?1:d)+'%'}
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function fd(iso){var m=String(iso).match(/^(\d{4})-(\d{2})/);return m?MON[+m[2]-1]+' '+m[1]:String(iso)}
+function num(v,f){v=Number(String(v).replace(/[$,%\s]/g,''));return isFinite(v)?v:f}
+// ---------- read the existing app
+function inp(l,f){var r=INPUTS.find(function(x){return x.label===l});var v=r?Number(r.value):NaN;return isFinite(v)?v:f}
+function own(k){var v=Number(D.own[k]);return isFinite(v)&&v>0?v:0}
+function aval(k){var v=D.a[k];return v!=null&&isFinite(Number(v))?Number(v):ADEF[k]}
+function incomeAuto(){return inp('Typical paycheck',3000)*26/.77/12+inp('VA income',0)*1.25}
+function income(){return own('income')||incomeAuto()}
+function evAuto(){var v=PLAN.filter(function(r){return Number(r.Income)>0&&Number(r.EV)>0}).map(function(r){return Number(r.EV)});if(!v.length)return 0;return Math.round(v.reduce(function(s,x){return s+x},0)/v.length*2*100)/100}
+function evPmt(){return own('evPmt')||evAuto()}
+function origLoan(){return own('origLoan')||inp('Starting mortgage balance',0)}
+function series(){var t=todayISO(),cur=currentBalanceRow(),by={},out=[];
+ PLAN.forEach(function(r){if(Number(r.Income)>0&&!r._isActualSnapshot&&!r._isNonIncomeMarker&&r.Date>t)by[r.Date]=r});
+ var rows=[{date:t,r:cur}].concat(Object.keys(by).sort().map(function(d){return{date:d,r:by[d]}}));
+ return rows.map(function(x){var r=x.r;return{date:x.date,cash:(Number(r['Multifamily Acquisition Fund Balance'])||0)+(Number(r['Pearl Reserve Balance'])||0)+(Number(r['Personal Buffer Balance'])||0),acqFund:Number(r['Multifamily Acquisition Fund Balance'])||0,cards:Number(r['Credit Cards Balance'])||0,car:Number(r['Car Balance'])||0,ev:Number(r['EV Balance'])||0,mort:Number(r['Mortgage Balance'])||inp('Current Pearl mortgage balance',0)}})}
+function cfgFor(p,s){var c={},cardsMin=own('cardMin')||Math.max(25,Math.round(s.cards*.03)),carP=inp('Car payment',0),ev=evPmt();
+ Object.keys(ADEF).forEach(function(k){c[k]=aval(k)});c.vaExempt=!!aval('vaExempt');
+ c.units=p.units;c.rent=p.rent;c.rehab=p.rehab;c.cash=aval('cashOverride')>0?aval('cashOverride'):s.cash;c.income=income();
+ c.debts=(s.car>.5&&carP>0&&s.car/carP>10?carP:0)+(s.ev>.5&&ev>0&&s.ev/ev>10?ev:0)+inp('Student loan',0)+(s.cards>.5?cardsMin:0);
+ c.underwriting='DU';c.reservePerDoor=0;c.pearlRent=s.date>='2027-07-01'?inp('Future rent',inp('Current rent',0)):inp('Current rent',0);c.pearlPITI=inp('Mortgage payment (PITI)',0);c.otherBal=s.mort;
+ c.vaRem=Math.max(0,.25*832750-.25*origLoan());c.fhaOut=false;c.amiLimit=80000;c.downPct=0;c.dtiVA=.45;c.dtiFHA=.5;c.dtiCONV=.45;c.taxBracket=.25;c.arv=function(P){return P};return c}
+function loans(c,p){return PK.filter(function(k){var q=A.PRODUCTS[k];return p.units>=q.min&&p.units<=q.max}).map(function(k){return{k:k,r:A.analyze(c,k,p.price)}})}
+function best(list){var ok=list.filter(function(x){return x.r.ok}).sort(function(x,y){return(CORD[x.r.quality.cls]-CORD[y.r.quality.cls])||((y.r.ret5||0)-(x.r.ret5||0))});if(ok.length)return ok[0];
+ return list.slice().sort(function(x,y){return(y.r.elig.ok-x.r.elig.ok)||(x.r.ready.cashGap-y.r.ready.cashGap)})[0]}
+function sig(S){return S.map(function(s){return[s.date,Math.round(s.cash),Math.round(s.cards),Math.round(s.car),Math.round(s.ev),Math.round(s.mort)].join(',')}).join('|')+JSON.stringify([INPUTS.map(function(x){return x.value}),D.own,D.a])}
+function evalP(p,S,sg){var key=sg+JSON.stringify(p);if(cache[key])return cache[key];
+ var at=function(i){var s=S[i],c=cfgFor(p,s),l=loans(c,p);return{i:i,date:s.date,cash:c.cash,c:c,list:l,best:best(l),s:s}};
+ var out={p:p,ready:null},first=at(0);if(first.best.r.ok)out.ready=first;
+ for(var i=1;!out.ready&&i<S.length;i+=3){var sn=at(i);if(sn.best.r.ok){for(var u=Math.max(1,i-2);u<=i;u++){var s2=u===i?sn:at(u);if(s2.best.r.ok){out.ready=s2;break}}}}
+ out.at=out.ready||at(S.length-1);out.best=out.at.best;out.list=out.at.list;out.cash=out.at.cash;
+ cache[key]=out;return out}
+function chip(ev){var r=ev.best.r;if(!r.elig.ok)return{t:'Not eligible',c:'no'};if(!ev.ready)return{t:'Needs '+$(r.ready.cashGap),c:'wait'};return{t:CLS[r.quality.cls],c:r.quality.cls}}
+function pill(ev){var c=chip(ev);return '<span class="dpill '+(c.c==='strong'?'ok':c.c==='no'||c.c==='unattractive'?'no':'wr')+'">'+c.t+'</span>'}
+function rank(a,b){var ra=a.ready?0:1,rb=b.ready?0:1;if(ra!==rb)return ra-rb;var ca=CORD[a.best.r.quality.cls],cb=CORD[b.best.r.quality.cls];return(ca-cb)||((b.best.r.ret5||0)-(a.best.r.ret5||0))}
+function byId(id){return D.props.filter(function(p){return p.id===id})[0]||null}
+// ---------- view bits
+function row(l,sm,r){return '<div class="move-line"><span>'+l+(sm?'<small>'+sm+'</small>':'')+'</span><span>'+(r==null?'':r)+'</span></div>'}
+function det(id,title,body){return '<details class="dx" data-did="'+id+'"'+(openIds[id]?' open':'')+'><summary>'+title+'</summary><div class="din">'+body+'</div></details>'}
+function gates(items){return items.map(function(g){return '<div class="dgate '+(g.ok?'ok':'no')+'"><i>'+(g.ok?'PASS':'FAIL')+'</i><span>'+g.msg+'</span></div>'}).join('')}
+function field(id,k,label,val,mode){return '<div class="df"><label for="'+id+'_'+k+'">'+label+'</label><input id="'+id+'_'+k+'" data-f="'+k+'" data-fid="'+id+'" inputmode="decimal" value="'+esc(val)+'"></div>'}
+function propForm(id,p){return '<div class="dgrid"><div class="df" style="grid-column:1/-1"><label for="'+id+'_n">Name or address</label><input id="'+id+'_n" data-f="n" data-fid="'+id+'" value="'+esc(p.n)+'"></div>'+
+ [['units','Units'],['price','Price'],['rent','Rent per unit / mo'],['rehab','Rehab paid at closing']].map(function(x){return field(id,x[0],x[1],p[x[0]])}).join('')+'</div>'}
+function tplButtons(){var h='';Object.keys(TYPES).forEach(function(t){h+='<button class="filter-btn" data-tpl="'+t+'">'+TYPES[t].n+'</button>'});
+ var pr=inp('Second VA four-unit price',0);if(pr>0)h+='<button class="filter-btn" data-tpl="plan">Second four-unit from my plan</button>';return h}
+function tplData(t){if(t==='plan')return{n:'Second four-unit (from my plan)',units:4,price:inp('Second VA four-unit price',400000),rent:Math.round(inp('Future rent',4000)/4),rehab:0};var y=TYPES[t];return{n:y.n,units:y.units,price:y.price,rent:y.rent,rehab:y.rehab}}
+function addBody(){return '<div class="dmut">Start from a type, then change the numbers.</div><div class="toolbar">'+tplButtons()+'</div>'+propForm('dn',selDraft||{n:'',units:4,price:300000,rent:1150,rehab:16000})+'<button class="dbtn" id="dadd">Save property</button><div id="dmsg" class="dmut" role="status"></div>'}
+function cmpBody(evs){var T=[['Price',function(e){return $(e.p.price)}],['Best loan',function(e){return e.best.r.name}],['Ready',function(e){return e.ready?fd(e.ready.date):'not by '+fd(e.at.date)}],['Cash needed',function(e){return $(e.best.r.reqCash)}],['Live there / mo',function(e){return $(e.best.r.cfOwner)}],['All rented / mo',function(e){return $(e.best.r.cfFull)}],['Coverage',function(e){return e.best.r.dscrFull.toFixed(2)+'x'}],['5-year return',function(e){return pc(e.best.r.ret5,0)}],['Verdict',function(e){return chip(e).t}]];
+ return '<div class="dscroll"><table><thead><tr><th></th>'+evs.map(function(e){return '<th>'+esc(e.p.n).slice(0,14)+'</th>'}).join('')+'</tr></thead><tbody>'+T.map(function(t){return '<tr><td>'+t[0]+'</td>'+evs.map(function(e){return '<td>'+t[1](e)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div><div class="dmut">Each property uses its best loan on the first payday it qualifies and closes. Cash flow has no rent growth or appreciation.</div>'}
+function qualBody(ev){return '<div class="dmut">Lender rules only, checked on '+fd(ev.at.date)+'. Your investment targets never block approval here.</div>'+ev.list.map(function(x){return '<div class="dsub"><b>'+x.r.name+'</b> '+(x.r.elig.ok?'<span class="dpill ok">Could qualify</span>':'<span class="dpill no">Not eligible</span>')+'</div>'+gates(x.r.elig.items)}).join('')+'<div class="rule"><p>'+(ev.p.units>=3?'The Fannie Mae Desktop Underwriter path allows 5% down on an owner-occupied 2-4 unit; manual underwriting needs 15% (2 units) or 25% (3-4). VA reserves follow the VA Handbook: 6 months on the new building and 3 months on each other rental.':'Lenders confirm every figure; this is a screen, not an approval.')+'</p></div>'}
+function closeBody(ev){var r=ev.best.r;return gates(r.ready.items)+row('Down payment',null,$(r.down))+row('Closing costs',null,$(r.closing))+row('Rehab paid at closing',null,$(r.rehab))+row('Lender reserves',null,$(r.resReq))+row('Your own cushion','Not a lender rule',$(r.cushion))+row('<b>Needed to close</b>',null,'<b>'+$(r.reqCash)+'</b>')+row('Plan cash on '+fd(ev.at.date),'Acquisition fund, Pearl reserve and buffer',$(ev.cash))+row('Ready by',null,ev.ready?fd(ev.ready.date):'later than '+fd(ev.at.date))+'<div class="dmut"><b>Paperwork:</b> '+r.ready.docs.join('; ')+'.</div>'}
+function worthBody(ev){var r=ev.best.r,y=ev.p;return row('Cash flow while you live there',null,$(r.cfOwner))+(r.owner?row('What it costs you to live there',r.hackOK?'Less than renting a unit at '+$(y.rent):'More than renting a unit',$(r.housing)):'')+row('Cash flow when every unit is rented',null,$(r.cfFull))+row('Coverage when fully rented','Your target '+aval('prefDSCR').toFixed(2)+'x',r.dscrFull.toFixed(2)+'x')+row('Cash on cash when rented','Your target '+pc(aval('prefCoC'),0),pc(r.coc))+row('Five-year return','Year one living there, then rented, plus principal; no growth',pc(r.ret5,0))+(r.quality.why.length?'<div class="rule"><p>'+r.quality.why.join('. ')+'.</p></div>':'')+(r.dscrFull<1?'<div class="rule"><p>Fully rented, this property does not cover its own loan. It would rely on appreciation or rent growth, which this tab does not assume.</p></div>':'')}
+function finBody(ev){return '<div class="dscroll"><table><thead><tr><th>Loan</th><th>Qualify</th><th>Cash to close</th><th>Payment</th><th>Live / rented</th><th>5-yr cost</th><th>5-yr return</th></tr></thead><tbody>'+ev.list.map(function(x){var r=x.r;return '<tr><td>'+r.name+'</td><td>'+(r.elig.ok?'Yes':'No')+'</td><td>'+$(r.reqCash)+'</td><td>'+$(r.pitia)+'</td><td>'+$(r.cfOwner)+' / '+$(r.cfFull)+'</td><td>'+$(r.cost5)+'</td><td>'+pc(r.ret5,0)+'</td></tr>'}).join('')+'</tbody></table></div><div class="dmut">Rates, mortgage insurance and fees come from the assumptions at the bottom of this tab. 5-yr cost is interest, mortgage insurance, closing costs and fees over 60 months.</div>'}
+function fixBody(ev){var c=ev.at.c,r=ev.best.r,k=ev.best.k,p=ev.p,mp=A.maxPrice(c,k).best,mr=A.maxReasonable(c,k),mrent=A.minRent(c,k,p.price);
+ return row('Highest price a lender and your cash allow',null,mp?$(mp.P):'none')+row('Highest reasonable price','Also meets your coverage target when rented',mr?$(mr.P):'none')+row('Lowest rent per unit','To reach your coverage target at this price',mrent?$(mrent):'above $4,000')+row('More cash needed',null,$(r.ready.cashGap))+A.advice(c,k,p.price).map(function(z){return '<div class="dgate"><i>•</i><span>'+z+'</span></div>'}).join('')}
+function planBody(ev,S){var r=ev.best.r,p=ev.p,last=S[S.length-1],goal=Number(DATA.derived.commercialTarget)||inp('Multifamily Acquisition Fund target',0);
+ var after=ev.ready?Math.max(0,ev.ready.cash-r.reqCash):null;
+ return '<div class="dmut">A read-only look at how this property sits against your existing plan. It does not change your Payday Plan, balances or projections.</div>'+
+  row('Plan cash when you could close',ev.ready?fd(ev.ready.date):'Not by '+fd(last.date),ev.ready?$(ev.ready.cash):$(last.cash))+
+  row('Cash this property needs',null,$(r.reqCash))+
+  (after!=null?row('Left in your plan after closing',null,$(after)):row('Still short at the end of the plan',null,$(Math.max(0,r.reqCash-last.cash))))+
+  row('Your plan\'s own acquisition goal',goal>0?'Multifamily acquisition fund target':null,goal>0?$(goal):'not set')+
+  row('Monthly cash flow once it is running','While you live there / fully rented',$(r.cfOwner)+' / '+$(r.cfFull))+
+  '<div class="dmut">Your Payday Plan runs through '+fd(last.date)+'. If the property needs more cash than the plan builds by then, readiness shows as later.</div>'}
+function editBody(p){return propForm('de',p)+'<button class="dbtn alt" id="ddel" data-id="'+p.id+'">Remove property</button>'}
+function sourcesBody(S){var s0=S[0],c=cfgFor({units:1,rent:0,rehab:0},s0);
+ return '<div class="dmut">Read from your Dashboard, Bills and Inputs tabs. Change them there.</div>'+row('Cash on hand for a purchase now','Acquisition fund + Pearl reserve + buffer',$(s0.cash))+row('Pearl mortgage balance',null,$(s0.mort))+row('Pearl payment (PITI)',null,$(c.pearlPITI))+row('Pearl rent counted','Documented now; future rent from Jul 2027',$(c.pearlRent))+row('Car, EV, card and student payments counted',null,$(c.debts)+' / mo')+
+  '<div class="dmut" style="margin-top:10px">These lender figures are not in the other tabs. Leave blank to use the estimate.</div><div class="dgrid">'+
+  field('do','income','Qualifying income / mo',own('income')||'')+field('do','cardMin','Card minimum / mo',own('cardMin')||'')+field('do','evPmt','EV payment / mo',own('evPmt')||'')+field('do','origLoan','Pearl original loan',own('origLoan')||'')+'</div>'+
+  '<div class="dmut">Estimates used now: income '+$(incomeAuto())+' (paycheck and VA, grossed up; your lender verifies), EV payment '+$(evAuto())+' (from your plan), original loan '+$(inp('Starting mortgage balance',0))+' (starting balance).</div>'}
+function assumpBody(){var L=[['rVA','VA rate %',1],['rFHA','FHA rate %',1],['rCONV','Conventional rate %',1],['rINV','Investor rate %',1],['rDSCR','DSCR loan rate %',1],['pmi','Mortgage insurance %',1],['vac','Vacancy %',1],['maint','Maintenance %',1],['capex','Capital reserve %',1],['mgmt','Management % (not owner-occupied)',1],['taxRate','Property tax % of price',1],['insPerUnit','Insurance per unit / yr'],['util','Landlord utilities / mo'],['closePct','Closing costs %',1],['prefDSCR','Coverage target (x)'],['prefCoC','Cash-on-cash target %',1],['prefRet5','Five-year return target %',1],['safety','Your own cash cushion'],['cashOverride','Use this cash instead of the plan (0 = plan)'],['vaExempt','VA funding fee waived (1 yes, 0 no)']];
+ return '<div class="dmut">Market assumptions for this tab only.</div><div class="dgrid">'+L.map(function(x){var v=aval(x[0]);return field('da',x[0],x[1],x[2]?Math.round(v*10000)/100:v)}).join('')+'</div><button class="dbtn alt" id="dareset">Reset assumptions</button>'}
+// ---------- tab
+function render(){var y=window.scrollY;try{host.innerHTML=view()}catch(e){host.innerHTML='<div class="card"><div class="section-title">Deal Analyzer</div><div class="section-sub red">Could not read the plan data: '+esc(e.message)+'</div></div>'}window.scrollTo(0,y)}
+function view(){var S=series(),sg=sig(S),h='',evs=D.props.map(function(p){return evalP(p,S,sg)}).sort(rank),selP=byId(D.sel)||(evs[0]&&evs[0].p)||null;
+ h+='<section style="margin-top:8px"><div class="section-head"><div class="section-title">Deal Analyzer</div><div class="section-sub">Save properties, check lender rules and cash, and see when your plan could close.</div></div></section>';
+ if(!D.props.length){h+='<div class="hero next"><div class="eyebrow">Your next deal</div><div class="hero-title">No properties yet</div><div class="hero-sub">Save a property below. Your income, debts, balances and Pearl details come from your other tabs, so you only enter the property.</div></div>'}
+ else{var top=evs[0],r=top.best.r;
+  h+='<div class="hero next"><div class="eyebrow">Best saved property</div><div class="hero-title">'+(top.ready?fd(top.ready.date):'Not ready yet')+'</div><div class="hero-sub"><b>'+esc(top.p.n)+'</b> with '+r.name+'. '+(top.ready?'Earliest payday your plan could cover it and you could qualify.':'Needs '+$(r.ready.cashGap)+' more than your plan has by '+fd(top.at.date)+'.')+' '+pill(top)+'</div></div>';
+  h+='<div class="card"><div class="section-title">Saved properties</div>'+evs.map(function(ev){var p=ev.p;return '<button class="drowb" data-sel="'+p.id+'" aria-pressed="'+(selP&&selP.id===p.id)+'"><span><b>'+esc(p.n)+'</b><small>'+p.units+' units, '+$(p.price)+', rent '+$(p.rent)+' a unit</small></span><span>'+pill(ev)+'<small>'+(ev.ready?'ready '+fd(ev.ready.date):'not ready')+'</small></span></button>'}).join('')+'</div>'}
+ h+=det('add','Save a property',addBody());
+ if(D.props.length>1)h+=det('cmp','Compare saved properties',cmpBody(evs));
+ if(selP){var ev=evalP(selP,S,sg),r2=ev.best.r;
+  h+='<div class="card"><div class="section-title">'+esc(selP.n)+'</div>'+
+   row('Could you qualify',r2.elig.ok?'With '+r2.name+', debt-to-income '+pc(r2.dti)+(r2.dtiLimit?' of '+pc(r2.dtiLimit,0):''):'No loan clears the lender rules',r2.elig.ok?'<span class="dpill ok">Yes</span>':'<span class="dpill no">No</span>')+
+   row('Can you close',ev.ready?'Cash and reserves are there by '+fd(ev.ready.date):'Plan cash on '+fd(ev.at.date)+' is '+$(ev.cash),ev.ready?'<span class="dpill ok">Ready</span>':'<span class="dpill no">Needs '+$(r2.ready.cashGap)+'</span>')+
+   row('Is it worth it',r2.quality.why.length?r2.quality.why[0]:'Meets your coverage, cash-on-cash and return targets','<span class="dpill '+(r2.quality.cls==='strong'?'ok':r2.quality.cls==='unattractive'?'no':'wr')+'">'+CLS[r2.quality.cls]+'</span>')+
+   row('Cash flow while you live there',null,$(r2.cfOwner))+row('Cash flow when every unit is rented',null,$(r2.cfFull))+'</div>';
+  h+=det('q','1. Could you qualify, by loan',qualBody(ev))+det('c','2. Can you close',closeBody(ev))+det('w','3. Is it a good investment',worthBody(ev))+det('f','Compare financing options',finBody(ev))+det('m','What would make it work',fixBody(ev))+det('p','How it fits your plan',planBody(ev,S))+det('x','Edit or remove',editBody(selP));
+ }
+ h+=det('src','Where the numbers come from',sourcesBody(S))+det('asm','Assumptions',assumpBody());
+ h+='<div class="footer">Pre-approval math only, not an approval or financial advice. This tab reads your plan and never changes it.</div>';
+ return h}
+// ---------- events
+function readForm(id,keepId){var o={};host.querySelectorAll('input[data-fid="'+id+'"]').forEach(function(el){o[el.dataset.f]=el.value});return o}
+function cleanProp(o,id){var u=Math.round(num(o.units,4));if(u<1)u=1;if(u>4)u=4;return{id:id,n:String(o.n||'').trim()||'Property',units:u,price:Math.max(1000,num(o.price,0)),rent:Math.max(0,num(o.rent,0)),rehab:Math.max(0,num(o.rehab,0))}}
+host.addEventListener('toggle',function(e){var d=e.target;if(d&&d.dataset&&d.dataset.did)openIds[d.dataset.did]=d.open},true);
+host.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;
+ if(t.dataset.tpl){selDraft=tplData(t.dataset.tpl);openIds.add=true;render();return}
+ if(t.dataset.sel){D.sel=t.dataset.sel;save();render();return}
+ if(t.id==='dadd'){if(D.props.length>=12){document.getElementById('dmsg').textContent='You can save up to 12 properties. Remove one first.';return}
+  var p=cleanProp(readForm('dn'),'p'+Date.now().toString(36));D.props.push(p);D.sel=p.id;selDraft=null;save();render();return}
+ if(t.id==='ddel'){D.props=D.props.filter(function(p){return p.id!==t.dataset.id});if(D.sel===t.dataset.id)D.sel=null;save();render();return}
+ if(t.id==='dareset'){D.a={};save();render();return}});
+host.addEventListener('change',function(e){var el=e.target;if(!el.dataset||!el.dataset.fid)return;var id=el.dataset.fid;
+ if(id==='dn')return;
+ if(id==='de'){var p=byId(D.sel)||D.props[0];if(!p)return;var np=cleanProp(readForm('de'),p.id);D.props=D.props.map(function(x){return x.id===p.id?np:x});save();render();return}
+ if(id==='do'){D.own[el.dataset.f]=Math.max(0,num(el.value,0));save();render();return}
+ if(id==='da'){var k=el.dataset.f,pctKeys=['rVA','rFHA','rCONV','rINV','rDSCR','pmi','vac','maint','capex','mgmt','taxRate','closePct','prefCoC','prefRet5'];var v=num(el.value,NaN);if(!isFinite(v)||v<0)return;D.a[k]=pctKeys.indexOf(k)>=0?v/100:v;save();render()}});
+document.querySelectorAll('.nav-btn[data-tab="dealTab"]').forEach(function(b){b.addEventListener('click',function(){render()})});
+window.__dealRender=render;
+})();
 </script>
 </body>
 </html>
