@@ -12,10 +12,10 @@ function cfg(o) {
     scn: { vac: .05, repairs: 1, tax: 1, ins: 1, ot: 1, rate: 0 },
     inc: { wage: 40, hours: 40, ot: 600, otMonths: 24, otNeed: 24, va: 1000, gross: { VA: .15, FHA: .15, CONV: .25 }, override: 0 }, taxesMo: 1500, region: 'Midwest', household: 2, liveSqft: 1000, score: 0,
     debts: { car: { bal: 20000, pmt: 500 }, ev: { bal: 0, pmt: 0 }, student: 100, cardBal: 0, cardMin: 0, other: 0 },
-    pearl: { tenantRent: 2400, unitRent: 0, pitia: 2500, bal: 250000, experienced: true, fhaCounts: false },
+    pearl: { tenantRent: 2400, unitRent: 800, pitia: 2500, bal: 250000, experienced: true, schE: {}, treat: {} },
     coe: 65000, coeKnown: true, countyOverride: 0, fhaOut: false, dates: { moveOut: '2027-07-31', moveOutSet: true, seasoning: { VA: '2027-08-01', FHA: '2027-08-01', CONV: '2027-08-01', INV: '2027-08-01' } },
     lend: { dtiVA: .45, dtiFHA: .5, dtiCONV: .45, vaDown: 0, convDown: .05, dscrDown: .25, dscrMin: 1.1, dscrRes: 6, extraRes: 0, pearlRes: 0, score: 0 },
-    cash: { acq: 60000, lenderElig: 0, pearlReserve: 6000, buffer: 1500, bufferTarget: 1500, pearlTarget: 6000, countProtected: false }, house: { surplus: 1500 } };
+    cash: { acq: 60000, lenderElig: 0, pearlReserve: 6000, buffer: 1500, bufferTarget: 1500, pearlTarget: 6000, countProtected: false }, house: { surplus: 1500, unit: 0 } };
   return Object.assign(c, o || {});
 }
 const P = 300000;
@@ -59,9 +59,24 @@ near('self-sufficiency uses all four units less 25%', f.selfNet, 3000); near('ap
 ok('self-sufficiency fails when 75% of rent is short', !gate(A.analyze(cfg({ rents: [700, 700, 700, 700] }), 'FHA', P), 'selfsuff').ok);
 ok('duplex has no self-sufficiency test', !gate(A.analyze(cfg({ units: 2, rents: [900, 900] }), 'FHA', 200000), 'selfsuff'));
 near('FHA counts no rent from the home you leave', f.dti, (600 + 2500 + fp) / (8683.33 + 2250), 1e-5);
-near('FHA with lender counting Pearl tenants', A.analyze(cfg({ pearl: Object.assign({}, cfg().pearl, { fhaCounts: true }) }), 'FHA', P).dti, (600 + 700 + fp) / (8683.33 + 2250), 1e-5);
+near('FHA with lender counting Pearl tenants', A.analyze(cfg({ pearl: Object.assign({}, cfg().pearl, { treat: { FHA: { tenants: 'lease', unit: 'none' } } }) }), 'FHA', P).dti, (600 + 700 + fp) / (8683.33 + 2250), 1e-5);
 near('FHA reserves 3 months on 4 units', f.resReq, 3 * fp, .05);
 near('Pearl rent can only cancel its own payment', A.analyze(cfg({ pearl: Object.assign({}, cfg().pearl, { tenantRent: 9000 }) }), 'CONV', P).dti, (600 + cv.pitia) / (8783.33 + 2250), 1e-5);
+// ---- Pearl: rented units and the unit being vacated
+const sp = (now, total, unit, cap) => A.splitPearl({ now, total, unit, cap });
+ok('projected total is never exceeded', [[2400, 3300, 900], [2400, 3300, 1500], [2400, 3300, 5000], [2400, 2000, 900], [0, 3300, 900]].every(([n, t, u]) => { const x = sp(n, t, u); return x.tenant + x.unit <= t + 1e-9 && x.tenant >= 0 && x.unit >= 0; }));
+ok('total 3,300 with a 900 unit = 2,400 + 900', JSON.stringify(sp(2300, 3300, 900)) === '{"tenant":2400,"unit":900}'); ok('before the increase: today\'s rents, unit capped by the total', JSON.stringify(sp(2300, 0, 1500, 3300)) === '{"tenant":2300,"unit":1000}');
+near('Schedule E: (14,000 - 11,000 + 9,000) / 6 months', A.scheduleE({ rents: 14000, expenses: 11000, addBacks: 9000, months: 6 }).monthly, 2000); ok('no Schedule E until entered', !A.scheduleE({ rents: 14000 }).ok);
+const pl = o => Object.assign({}, cfg().pearl, o), SE = { rents: 14000, expenses: 11000, addBacks: 9000, months: 6 }, pcx = (o, g, l) => A.pearlCounted(pl(o), g, l !== false);
+near('unconfirmed VA: rented units only, 75% of leases', pcx({}, 'VA').total, 1800); near('unconfirmed conventional: vacated unit counts nothing', pcx({}, 'CONV').unit, 0); near('unconfirmed FHA: nothing', pcx({}, 'FHA').total, 0);
+near('Schedule E replaces leases once entered, with no second 25% cut', pcx({ schE: SE }, 'CONV').total, 2000); near('FHA still counts nothing with Schedule E until confirmed', pcx({ schE: SE }, 'FHA').total, 0);
+near('confirmed: Schedule E plus 75% of the vacated unit', pcx({ schE: SE, treat: { CONV: { tenants: 'sche', unit: 'market' } } }, 'CONV').total, 2600); near('each loan has its own treatment', pcx({ treat: { VA: { tenants: 'none', unit: 'none' } } }, 'CONV').total, 1800);
+near('staying at Pearl never counts your own unit', pcx({ treat: { CONV: { tenants: 'lease', unit: 'market' } } }, 'CONV', false).total, 1800);
+ok('unconfirmed treatment is flagged, confirmed is not', gate(A.analyze(cfg(), 'VA', P), 'pearlrent').soft && !gate(A.analyze(cfg({ pearl: pl({ treat: { VA: { tenants: 'lease', unit: 'market' } } }) }), 'VA', P), 'pearlrent').soft);
+near('confirmed vacated unit lowers the VA debt load by 600', (A.analyze(cfg(), 'VA', P).dti - A.analyze(cfg({ pearl: pl({ treat: { VA: { tenants: 'lease', unit: 'market' } } }) }), 'VA', P).dti) * (8683.33 + 2250), 600, .01);
+near('and raises residual by 600', A.analyze(cfg({ pearl: pl({ treat: { VA: { tenants: 'lease', unit: 'market' } } }) }), 'VA', P).residual - A.analyze(cfg(), 'VA', P).residual, 600, .01);
+// ---- funding shortfall
+const sh = A.analyze(cfg({ cash: Object.assign({}, cfg().cash, { shortfall: 250 }) }), 'VA', P); ok('any unpaid shortfall blocks safe but is not a lender rule', !sh.safe.ok && sh.ok && !gate(sh, 'funding').ok);
 // ---- short debts
 const debt = (bal, k, paidDown, pmt) => A.debtsFor({ car: { bal, pmt: pmt || 300, paidDown }, ev: { bal: 0, pmt: 0 } }, 8000, k);
 ok('10 or fewer small payments drop out', debt(2900, 'VA') === 0 && debt(3100, 'VA') === 300); ok('a large short loan still counts (over 5% of income)', debt(4500, 'VA', false, 500) === 500); ok('FHA: paying down to 10 payments does not count, paying off does', debt(2900, 'FHA', true) === 300 && debt(0, 'FHA', true) === 0);

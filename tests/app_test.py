@@ -33,8 +33,13 @@ with sync_playwright() as p:
     # 2 restore keeps balances
     f = tempfile.NamedTemporaryFile('w', suffix='.json', delete=False); json.dump({'version': 2, 'storage': {SETUP: json.dumps(setup)}}, f); f.close()
     g.set_input_files('#backupFile', f.name); g.wait_for_selector('#dashboardTab', state='visible'); d = dump(g)
-    ok('setup restored', not g.is_visible('#setupGate') and SETUP in d); ok('every saved value survives the restore', all(json.loads(d.get(k) or 'null') == json.loads(v) for k, v in saved.items()), [(k, v, d.get(k)) for k, v in saved.items() if d.get(k) != v])
+    ok('setup restored', not g.is_visible('#setupGate') and SETUP in d); ok('every saved value survives the restore', set(saved) <= set(d) and all(json.loads(d.get(k) or 'null') == json.loads(v) for k, v in saved.items()), [(k, v, d.get(k)) for k, v in saved.items() if d.get(k) != v])
     ok('actual balances are the saved ones', bal(g) == {'cards': 900, 'buffer': 200, 'pres': 100, 'fund': 50, 'mort': 299000, 'bmw': 14000, 'ev': 9000}, bal(g))
+    ok('paycheck override shows for its date', g.evaluate('liveInputs.nextPaycheck') == 4000 and g.evaluate('PLAN.find(r=>r.Date==="2027-01-05"&&r.Source.startsWith("Paycheck")).Income') == 4000)
+    ok('saved property is still there', g.evaluate('__deal.state.props.map(p=>p.n)') == ['Old saved deal'] and g.evaluate('__deal.state.own.income') == 9000)
+    # restoring twice, and restoring a broken file, change nothing
+    one = dump(g); g.set_input_files('#backupFile', f.name); g.wait_for_timeout(500); ok('restoring the setup again changes nothing', dump(g) == one, [k for k in one if dump(g).get(k) != one[k]])
+    bad = tempfile.NamedTemporaryFile('w', suffix='.json', delete=False); bad.write('{"version":2,"stor'); bad.close(); tab(g, 'inputsTab'); g.set_input_files('#backupFile', bad.name); g.wait_for_timeout(300); ok('a broken file changes nothing', dump(g) == one and 'Could not restore' in g.inner_text('#backupStatus'))
     # 3 dates pass, nothing confirmed
     store = d; store['wealth-plan-actual-tracking-start-v1'] = '2026-12-23'
     g = page(store, '2027-01-06T12:00:00-05:00')
@@ -70,11 +75,19 @@ with sync_playwright() as p:
         g = page(store, '2026-12-23T12:00:00-05:00', w); tab(g, 'dealTab'); ok(f'old deal loads {w}', 'Old saved deal' in g.inner_text('#dealTab'))
         ok('old lender income and rate kept', '$9,000' in (g.evaluate('__deal.evalP(__deal.state.props[0]).list[0].r.elig.items.map(x=>x.msg).join()')) and g.evaluate('__deal.evalP(__deal.state.props[0]).list[0].r.rate') == .065)
         ok('no closing date: owner loans give no date', g.evaluate('__deal.evalP(__deal.state.props[0]).list.filter(l=>l.r.owner).every(l=>!l.eligible)'))
-        for i in ('add', 'when', 'strat', 'q', 'c', 'w', 'f', 'm', 'p', 'x', 'src', 'lend', 'asm'):
+        for i in ('add', 'when', 'strat', 'pay', 'q', 'c', 'w', 'f', 'm', 'p', 'x', 'src', 'lend', 'asm'):
             g.click(f'details[data-did={i}] summary'); g.wait_for_timeout(80); ok(f'section {i} renders', len(g.inner_text(f'details[data-did={i}] .din')) > 40)
-        g.fill('#do_closeDate', '2026-07-15'); g.dispatch_event('#do_closeDate', 'change'); ds = g.evaluate('__deal.evalP(__deal.state.props[0]).list.map(l=>[l.r.owner,l.eligible,l.safe])')
+        g.fill('#do_closeDate', '2026-07-15'); g.dispatch_event('#do_closeDate', 'change')
+        ok('closing date is not used before you confirm it', g.is_visible('#dclose') and g.evaluate('__deal.evalP(__deal.state.props[0]).list.filter(l=>l.r.owner).every(l=>!l.eligible)')); g.click('#dclose'); ok('confirm card goes away', not g.is_visible('#dclose')); ds = g.evaluate('__deal.evalP(__deal.state.props[0]).list.map(l=>[l.r.owner,l.eligible,l.safe])')
         ok('owner dates never precede the 12-month mark', all((not o) or (e is None) or e >= '2027-07-15' for o, e, s in ds), ds); ok('safe never precedes eligible', all(s is None or (e and s >= e) for o, e, s in ds), ds)
+        ok('safe always means the conservative case is safe too', g.evaluate('(()=>{const p=__deal.state.props[0],c=__deal.evalP(p,"cons").list;return ["base","opt"].every(s=>__deal.evalP(p,s).list.every((l,i)=>!l.safe||(c[i].safe&&l.safe>=c[i].safe)))})()'))
+        sp = g.evaluate('["2027-01-05","2028-01-05"].map(d=>__deal.split(d,"base"))'); ok('Pearl parts never add up past the projected total', all(x['tenant'] + x['unit'] <= 2800 for x in sp) and sp[0]['tenant'] == 2100 and sp[1] == {'tenant': 2100, 'unit': 700}, sp)
+        plan0 = g.evaluate('JSON.stringify([PLAN,INPUTS,SUMMARY,DATA.derived,liveInputs])'); keep = dump(g); py = g.evaluate('__deal.pays(__deal.state.props[0],"base")')
+        ok('paycheck comparison leaves the real plan and storage alone', g.evaluate('JSON.stringify([PLAN,INPUTS,SUMMARY,DATA.derived,liveInputs])') == plan0 and dump(g) == keep); ok('five paychecks', [x['pay'] for x in py] == [3000, 3500, 4000, 4500, 5000])
+        ok('bigger paychecks save more and are never later', all(a['y29'] < c['y29'] and a['y28'] <= c['y28'] and (c['elig'] or '9') <= (a['elig'] or '9') and (c['safe'] or '9') <= (a['safe'] or '9') for a, c in zip(py, py[1:])), py)
+        ok('dated paycheck override beats the what-if amount', g.evaluate('planForPaycheck(5000).find(r=>r.Date==="2027-01-05"&&r.Source.startsWith("Paycheck")).Income') == 4000)
         dates = [g.evaluate(f'(()=>{{const l=__deal.evalP(__deal.state.props[0],"{k}").list.find(l=>l.k==="VA");return l.eligible||"9999"}})()') for k in ('opt', 'base', 'cons')]; ok('optimistic <= base <= conservative', dates == sorted(dates), dates)
+        g.evaluate('(()=>{const s=__deal.state;s.sc={cons:{pearlHit:10}};__deal.render()})()'); ok('a conservative shortfall removes every safe date, base view too', g.evaluate('["base","opt","cons"].every(s=>__deal.evalP(__deal.state.props[0],s).list.every(l=>!l.safe))') and all(not x['safe'] for x in g.evaluate('__deal.pays(__deal.state.props[0],"base")'))); g.evaluate('(()=>{__deal.state.sc={};__deal.render()})()')
         g.fill('#de_r2', '1200'); g.dispatch_event('#de_r2', 'change'); ok('unit rent saved', g.evaluate('__deal.state.props[0].rents[1]') == 1200)
         for t in ('dashboardTab', 'paydayTab', 'billsTab', 'inputsTab', 'dealTab'): tab(g, t); ok(f'no sideways scroll {t} {w}', not g.evaluate('document.documentElement.scrollWidth>innerWidth'))
     ok('no script errors', not errs, errs); b.close()
