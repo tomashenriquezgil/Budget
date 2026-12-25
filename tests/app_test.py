@@ -70,6 +70,32 @@ with sync_playwright() as p:
     # 10 old checkmarks move from row numbers to dates
     num = page(dict(store), '2026-12-23T12:00:00-05:00').evaluate('PLAN.find(r=>r.Date==="2026-12-22"&&r.Source.startsWith("Paycheck"))._sheetRow'); s2 = dict(store); s2.pop('wealth-plan-done-moves-v2', None); s2[f'sheet-row-{num}'] = '1'
     ok('old checkmark lands on the right payday', page(s2, '2026-12-23T12:00:00-05:00').evaluate('PLAN.filter(isDone).map(r=>r.Date)') == ['2026-12-22'])
+    # financing preferences
+    fs = dict(store); da = json.loads(fs['deal-analyzer-v1']); da['props'].append({'id': 'two', 'n': 'Second deal', 'units': 2, 'price': 150000, 'rent': 950, 'rehab': 0}); da['props'].append({'id': 'big', 'n': 'Too big', 'units': 4, 'price': 900000, 'rent': 900, 'rehab': 0}); da['own'].update(closeDate='2026-07-15', closeOK=1); fs['deal-analyzer-v1'] = json.dumps(da)
+    g = page(fs, '2026-12-23T12:00:00-05:00'); was = dump(g); tab(g, 'dealTab'); ks = lambda i, s='base': g.evaluate(f'__deal.evalP(__deal.state.props[{i}],"{s}").list.map(l=>l.k)'); full = lambda i, s: g.evaluate(f'__deal.evalP(__deal.state.props[{i}],"{s}").list.map(l=>[l.k,l.eligible,l.works,l.safe,l.r.reqCash,l.r.dti,l.r.gain5])')
+    used = lambda: g.evaluate('(()=>{const o=new Set();for(const p of __deal.state.props)for(const s of ["cons","base","opt"]){__deal.evalP(p,s).list.forEach(l=>o.add(l.k));__deal.pays(p,s).forEach(x=>[x.ek,x.wk,x.sk,x.k].forEach(k=>k&&o.add(k)));__deal.strat(p,s).forEach(x=>[x.ek,x.wk,x.sk].forEach(k=>k&&o.add(k)))}return [...o].sort()})()')
+    ok('default is VA, FHA and owner-occupied conventional', ks(0) == ['VA', 'FHA', 'CONV', 'HOME']); ok('looking changes no saved data', dump(g) == was)
+    ok('no table in any scenario uses a loan that is off', set(used()) <= {'VA', 'FHA', 'CONV', 'HOME'}, used())
+    for i in ('cmp', 'when', 'strat', 'pay', 'q', 'c', 'w', 'f', 'm', 'p'): g.click(f'details[data-did={i}] summary'); g.wait_for_timeout(60)
+    body = ' '.join(g.inner_text(f'details[data-did={i}]') for i in ('cmp', 'when', 'strat', 'pay', 'q', 'c', 'w', 'f', 'm', 'p')); body = re.sub(r'Not considered, by your choice: [^.]*\.', '', body); ok('off loans never appear as an option', 'DSCR loan' not in body and 'Investor conv' not in body)
+    b4 = {(i, s): full(i, s) for i in (0, 1, 2) for s in ('cons', 'base', 'opt')}; g.click('[data-who=all][data-fin=INV]'); g.click('[data-who=all][data-fin=DSCR]')
+    ok('investor and DSCR appear once enabled', ks(0) == ['VA', 'FHA', 'CONV', 'HOME', 'INV', 'DSCR']); ok('turning loans on changes no other loan', all([x for x in full(i, s) if x[0] not in ('INV', 'DSCR')] == v for (i, s), v in b4.items()))
+    g.click('[data-who=all][data-fin=INV]'); g.click('[data-who=all][data-fin=DSCR]'); ok('turning them off restores every result', all(full(i, s) == v for (i, s), v in b4.items()))
+    g.click('[data-sel=two]'); g.click('details[data-did=fin] summary'); g.wait_for_timeout(80)
+    for k in ('VA', 'FHA', 'CONV'): g.click(f'[data-who=two][data-fin={k}]') if k != 'CONV' else None
+    ok('one property can differ', ks(1) == ['CONV', 'HOME'] and ks(0) == ['VA', 'FHA', 'CONV', 'HOME']); g.click('[data-who=two][data-fin=CONV]'); ok('the last loan cannot be turned off', ks(1) == ['CONV', 'HOME'] and 'at least one' in g.inner_text('#finmsgp'))
+    g.click('[data-who=all][data-fin=FHA]'); ok('global change leaves the custom property alone', ks(1) == ['CONV', 'HOME'] and ks(0) == ['VA', 'CONV', 'HOME'])
+    g.click('details[data-did=x] summary'); g.wait_for_timeout(80); g.fill('#de_price', '151000'); g.dispatch_event('#de_price', 'change'); ok('editing a property keeps its financing', ks(1) == ['CONV', 'HOME'] and g.evaluate('__deal.state.props[1].price') == 151000)
+    g.reload(); tab(g, 'dealTab'); ok('choices survive reload', ks(1) == ['CONV', 'HOME'] and ks(0) == ['VA', 'CONV', 'HOME']); aft = dump(g); ok('only the Deal Analyzer key changed', [k for k in was if aft.get(k) != was[k]] == ['deal-analyzer-v1'])
+    g.click('details[data-did=fin] summary') if g.get_attribute('details[data-did=fin]', 'open') is None else None; g.wait_for_timeout(80); g.click('#dfinreset'); ok('back to default works', ks(1) == ['VA', 'CONV', 'HOME'] and 'fin' not in g.evaluate('__deal.state.props[1]')); g.click('[data-who=all][data-fin=FHA]')
+    # four cash figures
+    for k in ('VA', 'CONV'):
+        for s in ('cons', 'base', 'opt'):
+            c = g.evaluate(f'__deal.cash(__deal.state.props[0],"{k}","{s}")'); fund = g.evaluate(f'__deal.fund("{s}")'); hit = next((d for d, v in fund if v >= c['need'] - .5), None)
+            ok(f'cash adds up {k} {s}', abs(c['need'] - c['closing'] - c['reserves']) < .01 and c['have'] == 50 and abs(c['left'] - (c['need'] - 50)) < .01 and c['ready'] == hit, (c, hit))
+    # nothing preferred qualifies
+    g.click('[data-sel=big]'); g.wait_for_timeout(80); t = g.inner_text('#dealTab'); n = t[t.upper().index('NONE OF YOUR PREFERRED LOANS QUALIFY'):t.index('Financing for this property')]
+    ok('explains each preferred loan', all(x in n for x in ('VA', 'FHA', 'Conventional')) and n.count('Why.') >= 3 and n.count('Why.') == n.count('To fix.')); ok('no substitute is offered', 'DSCR loan' not in n and 'Investor conv' not in n and 'Not considered, by your choice: Investor, DSCR' in n); ok('no date is invented', all(not x[1] for x in full(2, 'base')))
     # 11 Deal Analyzer: old saved deal, new fields, every section, three widths
     for w in (375, 390, 430):
         g = page(store, '2026-12-23T12:00:00-05:00', w); tab(g, 'dealTab'); ok(f'old deal loads {w}', 'Old saved deal' in g.inner_text('#dealTab'))

@@ -105,6 +105,15 @@ near('Pearl: all surplus goes to principal while the cars are paid on schedule',
 ok('faster payoff is faster', end(run('bmw')).bmwPaid < end(run('hybrid')).bmwPaid && end(run('hybrid')).bmwPaid < end(run('min')).bmwPaid); const it = k => end(run(k, { bmwRate: .08, evRate: .09 })).interest; ok('interest: both < BMW < minimum', it('both') < it('bmw') && it('bmw') < it('min'));
 near('scenario haircut reduces the fund', end(run('min')).fund - end(run('min', { haircut: () => 100 })).fund, 3500, .01);
 ok('minimum payments build the fund first', run('min')[5].fund > run('hybrid')[5].fund && run('hybrid')[5].fund > run('bmw')[5].fund);
+// ---- why a loan is blocked and what clears it: every fix is applied and rechecked
+const rx = (o, k, price) => { const c = cfg(o); return { c, l: A.remedies(c, k, price), r: A.analyze(c, k, price) }; }, dollars = t => Number(t.match(/\$([\d,]+)/)[1].replace(/,/g, ''));
+let q = rx({}, 'CONV', 500000), dx = q.l.find(x => /^dti/.test(x.id)); ok('blocked loan lists its rules', !q.r.elig.ok && dx && dx.src === 'Lender');
+const cut = dollars(dx.fix) + 1; ok('cutting debts by the stated amount clears the ratio', gate(A.analyze(cfg({ debts: Object.assign({}, cfg().debts, { other: -cut }) }), 'CONV', 500000), 'dti').ok && !gate(A.analyze(cfg({ debts: Object.assign({}, cfg().debts, { other: -cut + 20 }) }), 'CONV', 500000), 'dti').ok);
+const extraInc = Number(dx.fix.match(/document \$([\d,]+)/)[1].replace(/,/g, '')) + 1; ok('adding the stated income clears the ratio', gate(A.analyze(cfg({ inc: Object.assign({}, cfg().inc, { ot: 600 + extraInc }) }), 'CONV', 500000), 'dti').ok);
+const pay = Number(dx.fix.match(/pay \$([\d,]+)/)[1].replace(/,/g, '')); ok('paying the stated price clears the ratio', gate(A.analyze(cfg(), 'CONV', pay), 'dti').ok && !gate(A.analyze(cfg(), 'CONV', pay + 2500), 'dti').ok);
+q = rx({ rents: [700, 700, 700, 700] }, 'FHA', P); const ss = q.l.find(x => x.id === 'selfsuff'), need = dollars(ss.fix) + 1; ok('stated appraiser rent clears FHA self-sufficiency', gate(A.analyze(cfg({ rents: [700, 700, 700, 700], apprRent: need }), 'FHA', P), 'selfsuff').ok);
+q = rx({ cash: Object.assign({}, cfg().cash, { acq: 5000 }) }, 'VA', P); near('cash fix is the exact gap', dollars(q.l[0].fix), 9000 + 6 * pitia - 5000, 1);
+ok('every blocked rule gets a reason and a fix', ['VA', 'FHA', 'CONV', 'HOME', 'INV', 'DSCR'].every(k => { const z = rx({}, k, 900000); return z.l.length > 0 && z.l.every(x => x.why && x.fix && x.src); })); ok('nothing to fix when nothing blocks', A.remedies(cfg(), 'VA', P).length === 0);
 // ---- solvers
 const mp = A.maxPrice(cfg(), 'VA').P; ok('max price passes, next step fails', (() => { const a = A.analyze(cfg(), 'VA', mp), b = A.analyze(cfg(), 'VA', mp + 2500); return a.elig.ok && a.ready.ok && !(b.elig.ok && b.ready.ok); })());
 const mr = A.minRent(cfg(), 'VA', 400000); ok('minimum rent hits the target', A.analyze(cfg({ rents: Array(4).fill(mr) }), 'VA', 400000).dscrFull >= 1.2 && A.analyze(cfg({ rents: Array(4).fill(mr - 10) }), 'VA', 400000).dscrFull < 1.2);
